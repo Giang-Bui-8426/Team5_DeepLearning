@@ -1,0 +1,47 @@
+{
+  "verified_utc": "2026-11-18T01:38:25.431012+00:00",
+  "samples": 50000,
+  "split_sizes": [
+    40000,
+    5000,
+    5000
+  ],
+  "labels_per_split": [
+    [
+      20000,
+      20000
+    ],
+    [
+      2500,
+      2500
+    ],
+    [
+      2500,
+      2500
+    ]
+  ],
+  "all_csv_records_and_hashes_matched": true,
+  "split_disjoint_complete": true,
+  "normalized_duplicate_cross_split_groups": 0,
+  "truncation_quartiles_padding_recomputed": true,
+  "data_doc_local_links_valid": 23,
+  "embedded_figures_match_files": 7,
+  "root_readmi_requirements_and_model_doc_unchanged": true,
+  "hashes": {
+    "LAB3\\EDA.py": "09ba404b9a6bbc03327b4f2f3f7196ef5a5717c173bbd2fe8a86cc5139613732",
+    "LAB3\\docs\\data.md": "c8b0e86cebdabce1642ee7151f2545be8dc7f320309adb091837fcc09e00b3e4",
+    "LAB3\\data\\splits.npz": "1582a927432f95ad82c9dd49062ee0febd58c6a47763e6496c16c2a4d6d411c8",
+    "LAB3\\reports\\eda_stats.json": "4d2b60dbdb15a782f692d56b1cc855c4f46033937f347137ed756f1f2dd7bf3c",
+    "LAB3\\reports\\eda_report.html": "174a88d4e181dfd97db6e3ea920f09667bb58361265bade61f68c51ced20afa2"
+  },
+  "browser_checks": {
+    "standalone_html_offline": true,
+    "sections": 8,
+    "decoded_images": 7,
+    "table_mouse_and_keyboard_sort": true,
+    "image_lightbox_and_escape": true,
+    "desktop_and_mobile_no_root_overflow": true,
+    "javascript_errors": [],
+    "http_requests": []
+  }
+}

@@ -1,0 +1,4 @@
+﻿run_id,max_length,accuracy,f1_macro,loss,checkpoint,checkpoint_sha256
+ulmfit,,0.9438,0.9437998179114102,0.1733736965149641,D:\Team\Deep\LAB3\checkpoints\ulmfit\checkpoint_best.pth,a61085dc3dcf91a8a419a8b08666b7f2077a7d46709c14e73ab97150e69a6903
+distilbert_256,256,0.9214,0.9213983367888064,0.33633318543434143,D:\Team\Deep\LAB3\checkpoints\distilbert_256\checkpoint-7500,f8f7c587fefa52230b5aef8bc335e30f995fda392c985d163e10e50eaff7fac4
+distilbert_512,512,0.94,0.9399975422993325,0.21332792937755585,D:\Team\Deep\LAB3\checkpoints\distilbert_512\checkpoint-5000,47475aeef1a45bbfb62e2eb561288d1b7bb3920501ae04be2bc399a975033729

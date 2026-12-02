@@ -1,0 +1,31 @@
+{
+  "records": 40000,
+  "train_only": true,
+  "summary_rows": 6,
+  "cues": 12,
+  "boundary_unicode_unit_checks": true,
+  "token_counts_match_existing_eda_all_train": true,
+  "independent_aggregates": true,
+  "dataset_split_tokenizer_script_hashes": true,
+  "doc_links_tables": true,
+  "positive_256_next": {
+    "lost_cues": 1341,
+    "full_cues": 4619,
+    "lost_all_reviews": 879,
+    "with_cue_reviews": 3490
+  },
+  "artifacts": {
+    "positive_truncation.json": "4e0060ab96123257b0a780d0253e5a51cc1754c728cb8fb4069a8664c4fd1518",
+    "positive_truncation_examples.csv": "23fc1ffe524d5748aef29a5da6ff442002ea7f680fa495da01ed34ddeb9e1b06",
+    "positive_truncation_records.csv": "226175ef300a47ef44ff7da4f2c57d1b547b9e0c6bdb29feaab21a0a0da556c1",
+    "positive_truncation_summary.csv": "837dfb27ea3111c6e0bb9645fe186e104799dba17c79d94e06841a4917d88af2",
+    "positive_truncation_terms.csv": "c9fb9b54e0f19df37eb1d24b49c435d73d065201583eb77135251647a7de5bf8"
+  },
+  "html": {
+    "offline": true,
+    "js_errors": [],
+    "external_requests": [],
+    "image_zoom": true,
+    "mobile_no_page_overflow": true
+  }
+}

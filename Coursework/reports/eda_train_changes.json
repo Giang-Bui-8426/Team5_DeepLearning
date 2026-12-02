@@ -1,0 +1,70 @@
+{
+  "csv_sha256": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d",
+  "split_sha256": "056434e46b68ce96b4abc9c08e2c592070acaf4a1b923a821519e14fbef47a4a",
+  "split": "train",
+  "rows": 13814,
+  "transitions": 13813,
+  "definition": "delta_t = Appliances_t - Appliances_t-1; Wh per 10-minute transition; Train only",
+  "first_target_time": "2016-01-11 17:10:00",
+  "last_target_time": "2016-04-16 15:10:00",
+  "bands": [
+    {
+      "band": "0",
+      "decrease": 0,
+      "unchanged": 3982,
+      "increase": 0,
+      "count": 3982,
+      "percent": 28.82791573155723
+    },
+    {
+      "band": "0 < abs(delta) < 50",
+      "decrease": 4168,
+      "unchanged": 0,
+      "increase": 3795,
+      "count": 7963,
+      "percent": 57.64859190617534
+    },
+    {
+      "band": "50 <= abs(delta) < 100",
+      "decrease": 419,
+      "unchanged": 0,
+      "increase": 243,
+      "count": 662,
+      "percent": 4.7925866936943455
+    },
+    {
+      "band": "100 <= abs(delta) < 200",
+      "decrease": 331,
+      "unchanged": 0,
+      "increase": 265,
+      "count": 596,
+      "percent": 4.314775935712734
+    },
+    {
+      "band": "abs(delta) >= 200",
+      "decrease": 277,
+      "unchanged": 0,
+      "increase": 333,
+      "count": 610,
+      "percent": 4.416129732860349
+    }
+  ],
+  "signed": {
+    "min": -640.0,
+    "q1": -10.0,
+    "median": 0.0,
+    "q3": 10.0,
+    "max": 690.0,
+    "mean": 0.0028958227756461304
+  },
+  "absolute": {
+    "min": 0.0,
+    "q1": 0.0,
+    "median": 10.0,
+    "q3": 20.0,
+    "max": 690.0,
+    "mean": 30.90277275030768
+  },
+  "large_change_absolute_error_share": 0.423300379515532,
+  "large_change_squared_error_share": 0.7703076041469519
+}

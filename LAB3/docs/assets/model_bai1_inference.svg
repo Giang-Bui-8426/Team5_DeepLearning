@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="936pt" height="792pt" viewBox="0 0 936 792" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-18T16:25:27.255633</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 792 
+L 936 792 
+L 936 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 468 177.43014 
+Q 468 186.120273 468 193.133356 
+" clip-path="url(#p310797a94e)" style="fill: none; stroke: #678096; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 470.8 187.533356 
+L 468 193.133356 
+L 465.2 187.533356 
+z
+" clip-path="url(#p310797a94e)" style="fill: #678096; stroke: #678096; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 468 264.55014 
+Q 468 273.240273 468 280.253356 
+" clip-path="url(#p310797a94e)" style="fill: none; stroke: #678096; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 470.8 274.653356 
+L 468 280.253356 
+L 465.2 274.653356 
+z
+" clip-path="url(#p310797a94e)" style="fill: #678096; stroke: #678096; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 468 351.67014 
+Q 468 360.360273 468 367.373356 
+" clip-path="url(#p310797a94e)" style="fill: none; stroke: #678096; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 470.8 361.773356 
+L 468 367.373356 
+L 465.2 361.773356 
+z
+" clip-path="url(#p310797a94e)" style="fill: #678096; stroke: #678096; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 468 438.79014 
+Q 468 447.480273 468 454.493356 
+" clip-path="url(#p310797a94e)" style="fill: none; stroke: #678096; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 470.8 448.893356 
+L 468 454.493356 
+L 465.2 448.893356 
+z
+" clip-path="url(#p310797a94e)" style="fill: #678096; stroke: #678096; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 468 525.91014 
+Q 468 534.600273 468 541.613356 
+" clip-path="url(#p310797a94e)" style="fill: none; stroke: #678096; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 470.8 536.013356 
+L 468 541.613356 
+L 465.2 536.013356 
+z
+" clip-path="url(#p310797a94e)" style="fill: #678096; stroke: #678096; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 468 613.03014 
+Q 468 621.720273 468 628.733356 
+" clip-path="url(#p310797a94e)" style="fill: none; stroke: #678096; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 470.8 623.133356 
+L 468 628.733356 
+L 465.2 623.133356 
+z
+" clip-path="url(#p310797a94e)" style="fill: #678096; stroke: #678096; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 117.936 174.636 
+L 818.064 174.636 
+Q 827.424 174.636 827.424 166.716 
+L 827.424 118.404 
+Q 827.424 110.484 818.064 110.484 
+L 117.936 110.484 
+Q 108.576 110.484 108.576 118.404 
+L 108.576 166.716 
+Q 108.576 174.636 117.936 174.636 
+z
+" clip-path="url(#p310797a94e)" style="fill: #eaf2ff; stroke: #7b9ac8; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 117.936 261.756 
+L 818.064 261.756 
+Q 827.424 261.756 827.424 253.836 
+L 827.424 205.524 
+Q 827.424 197.604 818.064 197.604 
+L 117.936 197.604 
+Q 108.576 197.604 108.576 205.524 
+L 108.576 253.836 
+Q 108.576 261.756 117.936 261.756 
+z
+" clip-path="url(#p310797a94e)" style="fill: #eaf2ff; stroke: #7b9ac8; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 117.936 348.876 
+L 818.064 348.876 
+Q 827.424 348.876 827.424 340.956 
+L 827.424 292.644 
+Q 827.424 284.724 818.064 284.724 
+L 117.936 284.724 
+Q 108.576 284.724 108.576 292.644 
+L 108.576 340.956 
+Q 108.576 348.876 117.936 348.876 
+z
+" clip-path="url(#p310797a94e)" style="fill: #eef1f5; stroke: #96a5b6; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 117.936 435.996 
+L 818.064 435.996 
+Q 827.424 435.996 827.424 428.076 
+L 827.424 379.764 
+Q 827.424 371.844 818.064 371.844 
+L 117.936 371.844 
+Q 108.576 371.844 108.576 379.764 
+L 108.576 428.076 
+Q 108.576 435.996 117.936 435.996 
+z
+" clip-path="url(#p310797a94e)" style="fill: #eef1f5; stroke: #96a5b6; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 117.936 523.116 
+L 818.064 523.116 
+Q 827.424 523.116 827.424 515.196 
+L 827.424 466.884 
+Q 827.424 458.964 818.064 458.964 
+L 117.936 458.964 
+Q 108.576 458.964 108.576 466.884 
+L 108.576 515.196 
+Q 108.576 523.116 117.936 523.116 
+z
+" clip-path="url(#p310797a94e)" style="fill: #ffffff; stroke: #a8b9c8; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 117.936 610.236 
+L 818.064 610.236 
+Q 827.424 610.236 827.424 602.316 
+L 827.424 554.004 
+Q 827.424 546.084 818.064 546.084 
+L 117.936 546.084 
+Q 108.576 546.084 108.576 554.004 
+L 108.576 602.316 
+Q 108.576 610.236 117.936 610.236 
+z
+" clip-path="url(#p310797a94e)" style="fill: #ffffff; stroke: #a8b9c8; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 117.936 697.356 
+L 818.064 697.356 
+Q 827.424 697.356 827.424 689.436 
+L 827.424 641.124 
+Q 827.424 633.204 818.064 633.204 
+L 117.936 633.204 
+Q 108.576 633.204 108.576 641.124 
+L 108.576 689.436 
+Q 108.576 697.356 117.936 697.356 
+z
+" clip-path="url(#p310797a94e)" style="fill: #eaf2ff; stroke: #7b9ac8; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 21px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #19334b" x="37.44" y="34.344844" transform="rotate(-0 37.44 34.344844)">Bài 1 · Transformer pretrained nhận diện cảm xúc</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #19334b" x="37.44" y="62.112531" transform="rotate(-0 37.44 62.112531)">Nạp encoder và head đã học trên SST-2 · Chỉ inference, không huấn luyện trên dữ liệu LAB3</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #19334b" x="468" y="134.210046" transform="rotate(-0 468 134.210046)">Review tiếng Anh từ test nội bộ</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #19334b" x="468" y="159.117836" transform="rotate(-0 468 159.117836)">Chuẩn hóa văn bản theo data.md · giữ index CSV</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #19334b" x="468" y="221.191687" transform="rotate(-0 468 221.191687)">Tokenizer của checkpoint SST-2</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #19334b" x="468" y="245.597992" transform="rotate(-0 468 245.597992)">input_ids + attention_mask: int64 [B,256]</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #19334b" x="468" y="307.935242" transform="rotate(-0 468 307.935242)">DistilBERT encoder đã pretrained</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #19334b" x="468" y="332.857055" transform="rotate(-0 468 332.857055)">Embedding + 6 blocks → hidden [B,256,768]</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #19334b" x="468" y="395.570046" transform="rotate(-0 468 395.570046)">Lấy [CLS] → head sentiment đã học</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #19334b" x="468" y="419.977055" transform="rotate(-0 468 419.977055)">Linear 768→768 · ReLU · Dropout · Linear 768→2</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #19334b" x="468" y="482.026999" transform="rotate(-0 468 482.026999)">Logits [B,2]</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #19334b" x="468" y="507.172836" transform="rotate(-0 468 507.172836)">Cột 0: NEGATIVE · Cột 1: POSITIVE</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #19334b" x="468" y="569.810046" transform="rotate(-0 468 569.810046)">Softmax một lần → argmax</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #19334b" x="468" y="594.077992" transform="rotate(-0 468 594.077992)">p_negative, p_positive · predicted_id · confidence</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #19334b" x="468" y="656.311921" transform="rotate(-0 468 656.311921)">Nhánh test → báo cáo Bài 1</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #19334b" x="468" y="681.698774" transform="rotate(-0 468 681.698774)">Ghép dự đoán với sample_id / nhãn thật để đánh giá</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #19334b" x="468" y="735.420313" transform="rotate(-0 468 735.420313)">Giữ nguyên toàn bộ weights và head: model.eval() + inference_mode(), không optimizer/backward.</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #19334b" x="468" y="763.505937" transform="rotate(-0 468 763.505937)">Nhãn thật chỉ dùng tính metrics sau dự đoán; cấu trúc báo cáo thuộc demo.md.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p310797a94e">
+   <rect x="0" y="0" width="936" height="792"/>
+  </clipPath>
+ </defs>
+</svg>

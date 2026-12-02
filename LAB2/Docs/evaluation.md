@@ -8,7 +8,7 @@
 |---|---|
 | Dữ liệu | CIFAR-10: train 45.000, validation 5.000, official test 10.000; split cố định, seed 42 theo [data.md](data.md) |
 | Mô hình | ResNet18, VGG16, DenseNet121; weights `IMAGENET1K_V1`; ba chuỗi FE → FT theo [model.md](model.md) |
-| Training | Cấu hình tại [trainning.md](trainning.md); batch train/val 16/32, workers **4**, tối đa 10 epoch/giai đoạn; cùng augmentation đã duyệt |
+| Training | Batch train/val 16/32, workers **4**, tối đa 10 epoch/giai đoạn; augmentation lấy từ `augmentation_spec` trong history của từng run, không thay bằng cấu hình hiện tại trong [trainning.md](trainning.md) |
 | Môi trường | RTX 3050 Laptop 6 GB, Python 3.13.0, PyTorch 2.7.1+cu118, torchvision 0.22.1+cu118; train AMP FP16, validation/test FP32 |
 | Selection/test | Chọn bằng validation accuracy, hòa thì macro F1 → loss → run ID; chỉ test một global-best theo [demo.md](demo.md), batch 32, workers 0 |
 
@@ -129,7 +129,7 @@ Test đúng **9.291**, sai **709** ảnh; accuracy thấp hơn validation **0.31
 
 Trong sáu run đã duyệt, **chọn ResNet18 partial fine-tuning** theo validation. Chiến lược này tăng 6.12 pp accuracy so với chỉ train head và đạt 92.91% trên test. DenseNet121 là phương án ít tham số hơn; VGG16 không đem lại lợi thế chất lượng/bộ nhớ trong cấu hình đã chạy. Chỉ một checkpoint được test, nên bảng xếp hạng giữa sáu run vẫn là **xếp hạng validation**.
 
-Một seed/split chưa xác nhận độ ổn định; chưa có ablation để quy mức cải thiện cho augmentation mạnh hoặc riêng việc unfreeze. Nếu mở rộng nghiên cứu, ưu tiên nhiều seed và các thí nghiệm kiểm soát từng yếu tố; các thí nghiệm đó chưa được chạy trong báo cáo này.
+Một seed/split chưa xác nhận độ ổn định; chưa có ablation để quy mức cải thiện cho cấu hình augmentation hoặc riêng việc unfreeze. Các nhận xét EDA trong [data.md](data.md) là căn cứ đề xuất, không phải bằng chứng crop/flip, saturation hay erasing đã cải thiện hiệu năng. Nếu mở rộng nghiên cứu, ưu tiên nhiều seed và các thí nghiệm kiểm soát từng yếu tố; các thí nghiệm đó chưa được chạy trong báo cáo này.
 
 Đã hoàn thành train sáu run, test global-best, đối chiếu lại validation/TensorBoard/lineage và xuất bảy hình đánh giá. [HTML training](../reports/report_all_models.html) mở offline, đủ bảy tab, xuất CSV/SVG/PNG và hiển thị trên desktop/mobile; [PDF test sáu trang](../reports/Predict_Report.pdf) đã mở kiểm tra và dựng lại được từ bundle không cần inference lại.
 

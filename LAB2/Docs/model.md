@@ -22,7 +22,7 @@ Không dùng `DEFAULT` thay cho enum đã khóa hoặc weights `IMAGENET1K_FEATU
 
 ![Luồng tổng quan của ba kiến trúc](assets/model_overview.png)
 
-*Hình 1. Ảnh được chuẩn bị ngoài model; ba nhánh giữ backbone gốc và kết thúc bằng head 10 lớp. [Mở SVG](assets/model_overview.svg). Phần preprocessing trong hình minh họa luồng eval; augmentation train do `trainning.md` quy định.*
+*Hình 1. Ảnh được chuẩn bị ngoài model; ba nhánh giữ backbone gốc và kết thúc bằng head 10 lớp. [Mở SVG](assets/model_overview.svg). Phần preprocessing trong hình minh họa luồng eval; căn cứ đề xuất augmentation train theo [data.md](data.md), pipeline và thông số theo [trainning.md](trainning.md).*
 
 | Giao tiếp của `CNN.forward(x)` | Yêu cầu |
 |---|---|

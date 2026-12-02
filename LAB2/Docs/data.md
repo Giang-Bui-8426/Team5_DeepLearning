@@ -4,7 +4,7 @@ Tài liệu quy định dữ liệu, cách chia tập, đầu vào và các kế
 
 ## 1. Dataset và nhãn
 
-Dùng **CIFAR-10** qua `torchvision.datasets.CIFAR10`. Dataset hiện được giải nén tại `LAB2/data/prepared/cifar-10-batches-py/`; `root` của torchvision là `LAB2/data/prepared/`.
+Dùng **CIFAR-10** qua `torchvision.datasets.CIFAR10`
 
 | Thuộc tính | Yêu cầu |
 |---|---|
@@ -27,7 +27,7 @@ Không đổi chỉ số nhãn khi trình bày tên lớp. Cột đầu ra thứ
 
 ![Ảnh mẫu thuộc 10 lớp CIFAR-10](assets/eda_class_gallery.png)
 
-*Ảnh mẫu trích từ báo cáo EDA; hình ảnh minh họa không xác định mức độ khó của từng lớp.*
+*Ảnh mẫu trích từ báo cáo EDA*
 
 ## 2. Split cố định và giới hạn sử dụng
 
@@ -40,9 +40,7 @@ Không đổi chỉ số nhãn khi trình bày tên lớp. Cột đầu ra thứ
 Train fit và validation cùng lấy từ **50.000 ảnh train gốc**, chia phân tầng theo lớp. Test lấy riêng bằng `CIFAR10(train=False)`. [Biểu đồ phân phối nhãn](assets/eda_class_distribution.png) đối chiếu số lượng trên.
 
 
-**Tránh rò rỉ dữ liệu:** thống kê cần fit, PCA và prototype chỉ học trên train fit. Không dùng validation/test để fit preprocessing; không dùng test để chọn mô hình hoặc augmentation. Các thống kê test đã có trong EDA chỉ phục vụ mô tả để đóng góp ý kiến cho việc cấu hình train chứ không quyết định hoàn toàn huấn luyện.
-
-## 3. Hợp đồng preprocessing
+## 3. preprocessing
 
 Áp dụng cho ba kiến trúc đã chọn: **ResNet18, VGG16 và DenseNet121**. Lựa chọn weights cụ thể thuộc [model.md](model.md); dữ liệu phải đi qua preprocessing khớp `weights.transforms()` của weights đó.
 
@@ -55,28 +53,16 @@ Train fit và validation cùng lấy từ **50.000 ảnh train gốc**, chia ph�
 | Batch đưa vào mạng | `x`: `[B,3,224,224]`, `float32`, mọi giá trị hữu hạn; sau normalize không còn giới hạn trong `[0,1]` |
 | Batch nhãn | `y`: `[B]`, `torch.long`, giá trị 0–9, khớp từng ảnh |
 
-Các giá trị trên phải đối chiếu với preset của weights khi triển khai. Không thay resize/crop bằng kéo giãn trực tiếp về 224×224; không normalize hai lần hoặc thay ImageNet mean/std bằng thống kê CIFAR-10 khi chưa có thí nghiệm được đặc tả.
 
-Train được augmentation ngẫu nhiên theo [trainning.md](trainning.md), vẫn phải thỏa hợp đồng tensor cuối cùng. Tách dataset/transform train và validation để augmentation không lan sang validation; validation và test dùng cùng preprocessing tất định. Inference phải khớp preprocessing đã lưu cùng checkpoint, không suy đoán từ tên kiến trúc.
+Train được augmentation ngẫu nhiên theo [trainning.md](trainning.md), vẫn phải thỏa hợp đồng tensor cuối cùng. Tách dataset/transform train và validation để augmentation không lan sang validation; validation và test dùng cùng preprocessing tất định. Inference phải khớp preprocessing đã lưu cùng checkpoint
 
-## 4. Kết quả EDA và ý nghĩa sử dụng
+## 4. EDA 
 
-Nguồn: [báo cáo EDA HTML](../reports/eda_report.html), [số liệu JSON](../reports/eda_stats.json). Các số dưới đây đã đối chiếu JSON; số hiển thị làm tròn, phép tính phải dùng giá trị gốc trong artifact.
+Nguồn: [EDA Report](../reports/eda_report.html). Các phép phân tích dùng ảnh RGB gốc 32×32×3. Flatten thành 3.072 giá trị chỉ đổi cách sắp xếp pixel, không bỏ pixel
 
-### 4.1. Toàn vẹn dữ liệu
+### 4.1. Các phân tích và phạm vi sử dụng
 
-| Phép kiểm tra trên dữ liệu gốc | Kết quả EDA |
-|---|---:|
-| Ảnh trùng hệt pixel trong train gốc / test | 0 / 0 |
-| Ảnh trùng hệt pixel giữa train gốc và test | 0 |
-| Nhãn mâu thuẫn trên ảnh trùng hệt trong train gốc | 0 |
-| Ảnh gần đen / gần trắng trong train gốc | 0 / 3 |
-
-EDA băm toàn bộ pixel mỗi ảnh để kiểm tra trùng tuyệt đối; chưa kiểm tra gần trùng về thị giác. “Gần đen/trắng” dùng brightness luma trung bình `<0.04` / `>0.96`, không đồng nghĩa ảnh hỏng hoặc sai nhãn. Giữ nguyên dataset và split; không tự loại ba ảnh sáng hoặc ảnh xa prototype chỉ theo các chỉ số này.
-
-### 4.2. Màu sắc và đặc trưng theo lớp
-
-Mean/std dưới đây tính trên pixel RGB đã chia 255 của **45.000 train fit**:
+Mean/std tính trên **toàn bộ pixel RGB/255 của 45.000 train fit**:
 
 | Kênh | Mean | Std |
 |---|---:|---:|
@@ -84,52 +70,44 @@ Mean/std dưới đây tính trên pixel RGB đã chia 255 của **45.000 train 
 | G | 0.48254 | 0.24354 |
 | B | 0.44682 | 0.26169 |
 
-Đây là thống kê mô tả CIFAR-10, **không phải normalization thay thế cho pretrained**
+Đây là số liệu mô tả CIFAR-10. Normalization đầu vào pretrained vẫn theo mục 3; không thay ImageNet mean/std bằng số liệu EDA.
 
-EDA còn đo brightness, contrast, saturation, colorfulness, edge và mean từng kênh trên train fit. Những quan sát hữu ích:
+![Histogram RGB từ mọi pixel ảnh gốc](assets/eda_rgb_histograms.png)
 
-- Brightness trung bình của `airplane` và `ship` là 0.556 và 0.521; `frog` có saturation trung bình cao nhất, 0.348. Biến đổi màu cần được kiểm tra để tránh làm mất tín hiệu nhận diện.
-- `automobile` và `truck` có edge trung bình 0.068 và 0.067; `airplane` là 0.046. Edge ở đây là trung bình sai khác tuyệt đối luma theo hai trục, không phải số cạnh Canny/Sobel; blur/crop mạnh có thể làm mất chi tiết nhỏ và cần kiểm chứng.
-- Tương quan Pearson contrast–edge là 0.543, saturation–colorfulness là 0.718. Các phép đo có liên hệ với nhau, không đủ để suy ra augmentation hoặc kiến trúc tối ưu.
+### 4.2. Màu, texture và phân bố giữa các tập
 
-![Phân bố đặc trưng ảnh theo lớp trên train fit](assets/eda_class_feature_boxplots.png)
+![Phân bố đặc trưng ảnh gốc theo lớp](assets/eda_class_feature_boxplots.png)
 
-*Thống kê từng lớp và tương quan đầy đủ nằm tại `metrics.feature_mean_by_class`, `feature_correlations_train` và báo cáo HTML. Chênh lệch màu/texture không dự đoán chính xác recall của CNN.*
+| Biểu đồ | Quan sát từ EDA | Giả thuyết / nhận xét | Đề xuất augmentation |
+|---|---|---|---|
+| [Toàn vẹn / phân phối lớp](assets/eda_class_distribution.png) | Train fit có 4.500 ảnh/lớp. | Không có mất cân bằng lớp theo số lượng. |  |
+| [Gallery ảnh gốc](assets/eda_class_gallery.png) | Ảnh 32×32 có nền và hướng chụp khác nhau |Vật thể chiếm gần hết khung 32x32 nên chỉ crop và flip nhẹ| RandomResizedCrop(scale=(0.70,1.00), ratio=(0.90,1.10)) + HorizontalFlip(0.5) để làm ảnh đa dạng hơn |
+| [Brightness](assets/eda_class_feature_boxplots.png) | Theo lớp: airplane (≈0.55) và ship (≈0.52) sáng nhất; frog (≈0.44), automobile (≈0.45) tối nhất. Whisker mọi lớp trải ≈0.13–0.91 | Các box chồng lấn mạnh nên đây là tín hiệu yếu, chưa phải shortcut nghiêm trọng. Ảnh rất tối/rất sáng có ở mọi lớp | Không đề xuất đổi brightness  |
+| [Contrast](assets/eda_class_feature_boxplots.png) | Theo lớp: truck (≈0.24) và automobile (≈0.225) cao nhất; bird, deer, frog thấp nhất (≈0.165–0.17). Chênh ≈ 0.9 IQR | Phương tiện có contrast cao hơn động vật nhưng đây cũng là sự thật bởi xe thường bóng hơn | Không đề xuất đổi   |
+| [Saturation / colorfulness](assets/eda_class_feature_boxplots.png) | Saturation pooled 0.171/0.255/0.356; colorfulness 0.083/0.121/0.168. Saturation theo lớp: frog (≈0.35), deer (≈0.31), bird (≈0.30) cao; truck, ship, airplane, automobile thấp (≈0.23–0.24). Colorfulness gần đồng đều giữa lớp (≈0.12–0.145) | Saturation phân hóa theo lớp (nền tự nhiên so với nền nhân tạo), colorfulness thì không | Saturation=0.2 |
+| [Edge / tương quan đặc trưng](assets/eda_class_feature_boxplots.png) | Edge pooled 0.045/0.056/0.068 (đo ở 32×32 gốc). Theo lớp: automobile, truck cao nhất (≈0.067); frog, horse ≈0.063; cat, dog ≈0.055; airplane, bird, ship thấp nhất (≈0.045–0.047). Chênh giữa nhóm cao và thấp ≈ 1 IQR | Nền phẳng (trời, biển) so với nền nhiều chi tiết | RandomErasing(p=0.25) để model ít dựa vào nền |
+| [Prototype / std / bố cục](assets/eda_rgb_prototypes.png) | Cặp prototype gần nhất cat–dog, Euclidean=1.618 trên 3.072 chiều. | Độ gần màu/bố cục trung bình không xác định được phép augmentation cần thiết. | Không đề xuất  |
 
-### 4.3. Prototype, giảm chiều và baseline EDA
+Hình đối chiếu: [prototype/std](assets/eda_rgb_prototypes.png), [bố cục dọc/ngang](assets/eda_spatial_profiles.png), [tương đồng prototype](assets/eda_prototype_similarity.png), [tương quan đặc trưng](assets/eda_feature_correlations.png), [phân bố ba tập](assets/eda_distribution_shift.png)
 
-EDA average-pool ảnh 32×32 thành **8×8×3 = 192 chiều**. Descriptor này chỉ phục vụ phân tích
-| Phân tích | Kết quả đã quan sát | Giới hạn diễn giải |
-|---|---|---|
-| Prototype lớp, fit trên train fit | Ba cặp gần nhất theo Euclidean: bird–horse 0.384; cat–dog 0.388; deer–frog 0.453 | Dùng làm giả thuyết để xem confusion matrix validation; chưa chứng minh CNN nhầm các cặp này |
-| PCA, fit trên train fit | 25 / 43 / 82 thành phần giữ 90% / 95% / 99% phương sai; PC1 giữ 35.40% | PCA của descriptor 192 chiều; không quyết định số tầng/filter của CNN |
-| t-SNE | 1.500 ảnh train fit, seed 42; PCA 30 chiều trước t-SNE | Hình dung lân cận descriptor, không phải learned embedding hoặc accuracy |
-| Nearest prototype | Validation accuracy 26.18% trên đủ 5.000 ảnh; prototype từ 45.000 train fit | Baseline mô tả RGB |
-| k-NN, k=5 + PCA50 | Fit trên mẫu 3.000 train fit, đánh giá mẫu 1.200 validation; accuracy 29.25% | Khác số mẫu với nearest prototype; không so trực tiếp như cùng một giao thức |
+### 4.3. PCA và t-SNE theo phương sai tích lũy
 
-Hình đối chiếu: [prototype và độ biến thiên](assets/eda_rgb_prototypes.png), [độ giống prototype](assets/eda_prototype_similarity.png), [PCA](assets/eda_pca_variance_projection.png), [t-SNE](assets/eda_tsne_clusters.png), [baseline validation](assets/eda_knn_validation_baseline.png).
-
-
-
-### 4.4. Khác biệt giữa các tập
-
-KS một chiều trên tám đặc trưng ảnh có giá trị lớn nhất:
-
-| So sánh | KS lớn nhất | Đặc trưng |
-|---|---:|---|
-| Train fit–validation | 0.01904 | Mean Red |
-| Train fit– test, chỉ mô tả | 0.01364 | Brightness |
-
-[Biểu đồ đối chiếu phân phối](assets/eda_distribution_shift.png) và `metrics.distribution_comparison` chứa đủ tám phép đo. Chênh lệch quan sát nhỏ theo các đặc trưng đó; chưa chứng minh hai phân phối hoàn toàn giống nhau hoặc không có leakage. Giữ nguyên split và đánh giá riêng từng lớp; cấu hình huấn luyện và metrics cụ thể theo tài liệu sở hữu tương ứng.
-
-## 5. Artifact và điều kiện bàn giao dữ liệu
-
-| Artifact | Vai trò |
+| Thành phần | Quy trình / kết quả thực đo |
 |---|---|
-| [EDA.py](../EDA.py) | Source EDA, custom theo cấu trúc tham chiếu [LAB1/EDA.py](../../LAB1/EDA.py) |
-| [data/splits.npz](../data/splits.npz) | Danh tính train fit/validation cố định |
-| [reports/eda_stats.json](../reports/eda_stats.json) | Nguồn số liệu đầy đủ và trạng thái các phân tích EDA |
-| [reports/eda_report.html](../reports/eda_report.html) | Báo cáo EDA HTML tự chứa để đọc offline và xem các hình/phân tích chi tiết |
-| `Docs/assets/eda_*.png` | Hình minh họa trích từ EDA, không thay thế số liệu JSON |
-6. Giao diện triển khai (nếu dùng dataset tự thu thập)
-- Triển khai chuyên nghiệp bằng cách kế thừa Dataset từ thư viện tourch , cùng cấp đầy đủ các hàm như _ _ len_ _, getitem()
+| Đầu vào PCA | `[45000,3072]`, toàn bộ RGB gốc chia 255; center theo train fit |
+| Ngưỡng 90% / 95% / 99% | **99 / 216 / 657 PC** |
+| Quy tắc chọn PC cho t-SNE | Số PC nhỏ nhất có tổng tỷ lệ phương sai tích lũy ≥ 99%|
+| Kiểm tra ngưỡng | 656 PC giữ 98.99734%; **657 PC giữ 99.00039%** phương sai train fit |
+| Mẫu vẽ t-SNE | **5.000 ảnh train fit, 500 ảnh/lớp**, seed 42; lấy đủ pixel gốc rồi chiếu bằng 657 PC đã chọn |
+| t-SNE | Input `[5000,657]` → output `[5000,2]`; Euclidean, perplexity 30, learning rate `auto`, tối đa 1.000 iterations |
+
+![PCA trên toàn bộ RGB gốc và phương sai tích lũy](assets/eda_pca_variance_projection.png)
+
+![t-SNE nhận 657 PC giữ ít nhất 99% phương sai](assets/eda_tsne_clusters.png)
+
+- Hình [tái tạo ảnh gốc](assets/eda_pca_reconstruction.png) cho thấy việc phương sai giữ lại cao giúp bảo toàn về mặc thị giác nhưng vẫn còn mờ làm mất các chi tiết cần thiết mà còn lại tốn chi phí tái tạo lại 2D nữa .
+-  PCA đã giữ 99% phương sai 10 lớp vẫn chồng lấn đáng kể trên t-SNE. Điều này cho thấy quan hệ lân cận dựa vào khoảng cách các điểm biểu diễn RGB chưa phản ánh rõ ranh giới nhãn khi trực quan hóa bằng t-SNE.
+> Kết luận : Việc  dự đoán dựa trên khoảng cách pixel không làm các lớp dễ phân biệt mà có thể sẽ dựa vào nhận diện các đặc trừng nhờ CNN , do đó việc PCA để làm giảm chiều dữ liệu sẽ làm mất các chi tiết sắc nét làm ảnh hưởng đến kiến trúc CNN
+
+Phương pháp tham chiếu: [PCA](https://scikit-learn.org/1.6/modules/generated/sklearn.decomposition.PCA.html), [t-SNE](https://scikit-learn.org/1.6/modules/generated/sklearn.manifold.TSNE.html). 
+

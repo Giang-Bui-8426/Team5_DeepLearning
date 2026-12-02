@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "numerical_checks": {
+    "status": "passed",
+    "raw_rgb_shape": [
+      50000,
+      32,
+      32,
+      3
+    ],
+    "pca_input_dimensions": 3072,
+    "pca_fit_images": 45000,
+    "retained_pc_count": 657,
+    "retained_variance": 0.9900039412882695,
+    "projection_max_error": 0,
+    "raw_covariance_trace_verified": 190.47723159498872,
+    "first_10_pc_variances_verified": true,
+    "tsne_images": 5000,
+    "tsne_train_only": true,
+    "no_classifier_baseline": true,
+    "hypothesis_rows": 12,
+    "markdown_links_checked": 42,
+    "protected_files_unchanged": true
+  },
+  "browser_checks": {
+    "status": "passed",
+    "offline_standalone": true,
+    "embedded_figures_match_png": 14,
+    "table_hypotheses": 12,
+    "gallery_filter": true,
+    "theme_toggle": true,
+    "lightbox": true,
+    "mobile_width": 390,
+    "javascript_errors": [],
+    "external_requests": []
+  },
+  "visual_review": {
+    "all_14_figures": true,
+    "tsne_legend": true,
+    "pca_reconstruction": true,
+    "desktop_mobile_tables": true
+  },
+  "completed_utc": "2026-11-14T17:46:24.258563+00:00",
+  "protected_hashes": {
+    "LAB2/data/splits.npz": "d508c9a46b4269988261bcd8a9c9a6e6a39450cee07ae3a1ba146c55d5ed79b6",
+    "LAB2/data.py": "a7b683397c3f1fc3fbc362d563ac65c073d889c1b82ff86cafff974755f66d98",
+    "LAB2/model.py": "4d1ce8ff4fc1d8f7bf0393603e7f13f3739cc9c811f954d0ff8d85e77d69e53d",
+    "LAB2/train.py": "09563c6a29148b9ef9256ec18b5c33b3b8940a0821386420bc15cbaaebc519af",
+    "LAB2/Docs/trainning.md": "72fa41658e7a2eaa7096b1b63d7e05292fabe7fc2d4a5549225a28287b9be3c9",
+    "LAB2/Docs/evaluation.md": "f58a537061ccc95af425344fe7f538c61dce1cfa628955f4d4db92c42283a930",
+    "READMI.md": "af5fd144c1d0707ad20a9f79ddcfd95d1a568d7b90bc038c0f843be9b5959d71",
+    "requirements.txt": "27b3642b8588b7ca6b6882f2632de24c7c78ee472f72fff71b9da5cfc2a82bbc"
+  },
+  "artifact_sha256": {
+    "EDA.py": "f2575c73db9de4d04c432f4895540c5a9e5ff074c2835dae5e3b8d831fc3e062",
+    "Docs/data.md": "b20fd6b7a3c95807e063eb14d04fb98d1839458a062d3123d0e46f51fa41a596",
+    "reports/eda_stats.json": "3d703803eb03071a5e078483f77f1a28091e5c00f8b5ddb173ac3dedcd78172b",
+    "reports/eda_report.html": "2b6694b68e4c2cb90871ce85901a220bd8bce80cc1ac2a1dd2ff9d989213ea99",
+    "reports/eda_projection.npz": "c2f913e37d9dc9ac83fe99693851bda86bad132bdd03c3c53b18cb06322a02f3"
+  },
+  "run_elapsed_seconds": 123.7,
+  "figure_count": 14,
+  "figure_export_dpi": 200,
+  "obsolete_baseline_figure_archived": true
+}

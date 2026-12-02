@@ -1,0 +1,107 @@
+{
+  "status": "complete",
+  "candidate_run_ids": [
+    "ulmfit",
+    "distilbert_256",
+    "distilbert_512"
+  ],
+  "run_id": "ulmfit",
+  "architecture": "ulmfit",
+  "config": {
+    "family": "ulmfit",
+    "seed": 42,
+    "batch_size": 16,
+    "eval_batch_size": 32,
+    "seq_len": 72,
+    "max_len": 1440,
+    "lm_seq_len": 80,
+    "is_smoke": false,
+    "stages": [
+      [
+        "lm_warmup",
+        1,
+        0.01,
+        "freeze"
+      ],
+      [
+        "lm_adapt",
+        3,
+        0.001,
+        "all"
+      ],
+      [
+        "cls_head",
+        1,
+        0.02,
+        "freeze"
+      ],
+      [
+        "cls_last",
+        1,
+        0.01,
+        -2
+      ],
+      [
+        "cls_last_two",
+        1,
+        0.005,
+        -3
+      ],
+      [
+        "cls_full",
+        3,
+        0.001,
+        "all"
+      ]
+    ],
+    "pretrained": {
+      "url": "https://s3.amazonaws.com/fast-ai-modelzoo/wt103-fwd.tgz",
+      "weights": "ulmfit\\wt103-fwd\\lstm_fwd.pth",
+      "vocab": "ulmfit\\wt103-fwd\\itos_wt103.pkl",
+      "hashes": {
+        "ulmfit\\wt103-fwd\\lstm_fwd.pth": "e85be524395b5e05fff5589cb02316b329c15e787355f15f2e67478136829afe",
+        "ulmfit\\wt103-fwd\\itos_wt103.pkl": "9087d161c8df6c4eaeb01ab2df5df2f1f8a97c65277fad09613c912435887c50"
+      }
+    }
+  },
+  "data": {
+    "csv_sha256": "dfc447764f82be365fa9c2beef4e8df89d3919e3da95f5088004797d79695aa2",
+    "split_sha256": "1582a927432f95ad82c9dd49062ee0febd58c6a47763e6496c16c2a4d6d411c8"
+  },
+  "best_epoch": 10,
+  "metrics": {
+    "samples": 5000,
+    "loss": 0.1733736965149641,
+    "accuracy": 0.9438,
+    "precision_macro": 0.9438057517225423,
+    "recall_macro": 0.9438,
+    "f1_macro": 0.9437998179114102,
+    "per_class": {
+      "negative": {
+        "precision": 0.9422080510163412,
+        "recall": 0.9456,
+        "f1-score": 0.9439009782391696,
+        "support": 2500
+      },
+      "positive": {
+        "precision": 0.9454034524287435,
+        "recall": 0.942,
+        "f1-score": 0.9436986575836507,
+        "support": 2500
+      }
+    },
+    "confusion_matrix": [
+      [
+        2364,
+        136
+      ],
+      [
+        145,
+        2355
+      ]
+    ]
+  },
+  "checkpoint": "D:\\Team\\Deep\\LAB3\\checkpoints\\ulmfit\\checkpoint_best.pth",
+  "checkpoint_sha256": "a61085dc3dcf91a8a419a8b08666b7f2077a7d46709c14e73ab97150e69a6903",
+  "is_smoke": false
+}

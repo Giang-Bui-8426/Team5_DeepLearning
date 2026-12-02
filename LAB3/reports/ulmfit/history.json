@@ -1,0 +1,842 @@
+{
+  "run_id": "ulmfit",
+  "status": "completed",
+  "config": {
+    "family": "ulmfit",
+    "seed": 42,
+    "batch_size": 16,
+    "eval_batch_size": 32,
+    "seq_len": 72,
+    "max_len": 1440,
+    "lm_seq_len": 80,
+    "is_smoke": false,
+    "stages": [
+      [
+        "lm_warmup",
+        1,
+        0.01,
+        "freeze"
+      ],
+      [
+        "lm_adapt",
+        3,
+        0.001,
+        "all"
+      ],
+      [
+        "cls_head",
+        1,
+        0.02,
+        "freeze"
+      ],
+      [
+        "cls_last",
+        1,
+        0.01,
+        -2
+      ],
+      [
+        "cls_last_two",
+        1,
+        0.005,
+        -3
+      ],
+      [
+        "cls_full",
+        3,
+        0.001,
+        "all"
+      ]
+    ],
+    "pretrained": {
+      "url": "https://s3.amazonaws.com/fast-ai-modelzoo/wt103-fwd.tgz",
+      "weights": "ulmfit\\wt103-fwd\\lstm_fwd.pth",
+      "vocab": "ulmfit\\wt103-fwd\\itos_wt103.pkl",
+      "hashes": {
+        "ulmfit\\wt103-fwd\\lstm_fwd.pth": "e85be524395b5e05fff5589cb02316b329c15e787355f15f2e67478136829afe",
+        "ulmfit\\wt103-fwd\\itos_wt103.pkl": "9087d161c8df6c4eaeb01ab2df5df2f1f8a97c65277fad09613c912435887c50"
+      }
+    }
+  },
+  "data": {
+    "csv_sha256": "dfc447764f82be365fa9c2beef4e8df89d3919e3da95f5088004797d79695aa2",
+    "split_sha256": "1582a927432f95ad82c9dd49062ee0febd58c6a47763e6496c16c2a4d6d411c8"
+  },
+  "versions": {
+    "torch": "2.7.1+cu118",
+    "fastai": "2.8.7",
+    "fastcore": "1.8.16",
+    "transformers": "4.57.1",
+    "accelerate": "1.11.0",
+    "spacy": "3.8.7",
+    "numpy": "2.1.3",
+    "tokenizers": "0.22.1"
+  },
+  "started": 1794997472.0226533,
+  "epochs": [
+    {
+      "run_id": "ulmfit",
+      "stage": "lm_warmup",
+      "task": "lm",
+      "epoch": 1,
+      "stage_epoch": 1,
+      "global_step": 9238,
+      "trainable_parameters": 19013816,
+      "train": {
+        "samples": 11824624,
+        "loss": 4.624312571950148,
+        "accuracy": 0.23972813004455787,
+        "perplexity": 101.93267761087708,
+        "objective": 4.754057013577607
+      },
+      "validation": {
+        "samples": 1441440,
+        "loss": 4.252367401588822,
+        "accuracy": 0.27874209124209126,
+        "perplexity": 70.27157662244078
+      },
+      "seconds": 916.7673417999758,
+      "train_seconds": 873.9982661000104,
+      "validation_seconds": 42.767865300003905,
+      "lr": [
+        1.0051378946003553e-07,
+        1.0051378946003553e-07,
+        1.0051378946003553e-07,
+        1.0051378946003553e-07
+      ],
+      "peak_cuda_mib": 1483.00732421875
+    },
+    {
+      "run_id": "ulmfit",
+      "stage": "lm_adapt",
+      "task": "lm",
+      "epoch": 2,
+      "stage_epoch": 1,
+      "global_step": 18476,
+      "trainable_parameters": 39287096,
+      "train": {
+        "samples": 11824624,
+        "loss": 4.344322601196125,
+        "accuracy": 0.26822561123296607,
+        "perplexity": 77.03983310891064,
+        "objective": 4.48499410383573
+      },
+      "validation": {
+        "samples": 1441440,
+        "loss": 4.140824864794324,
+        "accuracy": 0.29200036075036073,
+        "perplexity": 62.854646657055575
+      },
+      "seconds": 1141.8280676000286,
+      "train_seconds": 1098.7117446000339,
+      "validation_seconds": 43.11482350004371,
+      "lr": [
+        0.0009698724518085117,
+        0.0009698724518085117,
+        0.0009698724518085117,
+        0.0009698724518085117
+      ],
+      "peak_cuda_mib": 1728.1123046875
+    },
+    {
+      "run_id": "ulmfit",
+      "stage": "lm_adapt",
+      "task": "lm",
+      "epoch": 3,
+      "stage_epoch": 2,
+      "global_step": 27714,
+      "trainable_parameters": 39287096,
+      "train": {
+        "samples": 11824624,
+        "loss": 4.234915237879413,
+        "accuracy": 0.2820897307178647,
+        "perplexity": 69.05582516726128,
+        "objective": 4.389991233014042
+      },
+      "validation": {
+        "samples": 1441440,
+        "loss": 4.042005219672838,
+        "accuracy": 0.30378996003996006,
+        "perplexity": 56.940406429089066
+      },
+      "seconds": 1141.7027397999773,
+      "train_seconds": 1098.7751167999813,
+      "validation_seconds": 42.926379600015935,
+      "lr": [
+        0.0004132562397953613,
+        0.0004132562397953613,
+        0.0004132562397953613,
+        0.0004132562397953613
+      ],
+      "peak_cuda_mib": 1727.83447265625
+    },
+    {
+      "run_id": "ulmfit",
+      "stage": "lm_adapt",
+      "task": "lm",
+      "epoch": 4,
+      "stage_epoch": 3,
+      "global_step": 36952,
+      "trainable_parameters": 39287096,
+      "train": {
+        "samples": 11824624,
+        "loss": 4.1107930945276205,
+        "accuracy": 0.2953938323958546,
+        "perplexity": 60.99507325058145,
+        "objective": 4.2834647426021775
+      },
+      "validation": {
+        "samples": 1441440,
+        "loss": 3.9786241134193023,
+        "accuracy": 0.3112026862026862,
+        "perplexity": 53.44345149061701
+      },
+      "seconds": 1141.1283363000257,
+      "train_seconds": 1098.8549276000122,
+      "validation_seconds": 42.27223200001754,
+      "lr": [
+        1.0005708771720564e-08,
+        1.0005708771720564e-08,
+        1.0005708771720564e-08,
+        1.0005708771720564e-08
+      ],
+      "peak_cuda_mib": 1728.01416015625
+    },
+    {
+      "run_id": "ulmfit",
+      "stage": "cls_head",
+      "task": "sentiment",
+      "epoch": 5,
+      "stage_epoch": 1,
+      "global_step": 39452,
+      "trainable_parameters": 62600,
+      "train": {
+        "samples": 40000,
+        "loss": 0.32302126713171603,
+        "accuracy": 0.866575,
+        "precision_macro": 0.8665854925932618,
+        "recall_macro": 0.866575,
+        "f1_macro": 0.8665740452539026,
+        "per_class": {
+          "negative": {
+            "precision": 0.8685467249786357,
+            "recall": 0.8639,
+            "f1-score": 0.8662171308249568,
+            "support": 20000
+          },
+          "positive": {
+            "precision": 0.8646242602078879,
+            "recall": 0.86925,
+            "f1-score": 0.8669309596828484,
+            "support": 20000
+          }
+        },
+        "confusion_matrix": [
+          [
+            17278,
+            2722
+          ],
+          [
+            2615,
+            17385
+          ]
+        ],
+        "objective": 0.4814974371910095
+      },
+      "validation": {
+        "samples": 5000,
+        "loss": 0.21878346893787384,
+        "accuracy": 0.9134,
+        "precision_macro": 0.9134905709746663,
+        "recall_macro": 0.9134,
+        "f1_macro": 0.9133952575243021,
+        "per_class": {
+          "negative": {
+            "precision": 0.9073709105242412,
+            "recall": 0.9208,
+            "f1-score": 0.9140361326186223,
+            "support": 2500
+          },
+          "positive": {
+            "precision": 0.9196102314250914,
+            "recall": 0.906,
+            "f1-score": 0.9127543824299819,
+            "support": 2500
+          }
+        },
+        "confusion_matrix": [
+          [
+            2302,
+            198
+          ],
+          [
+            235,
+            2265
+          ]
+        ]
+      },
+      "seconds": 231.00855099997716,
+      "train_seconds": 218.28319529996952,
+      "validation_seconds": 12.72400829999242,
+      "lr": [
+        2.1403710227102524e-07,
+        2.1403710227102524e-07,
+        2.1403710227102524e-07,
+        2.1403710227102524e-07,
+        2.1403710227102524e-07
+      ],
+      "peak_cuda_mib": 380.873046875
+    },
+    {
+      "run_id": "ulmfit",
+      "stage": "cls_last",
+      "task": "sentiment",
+      "epoch": 6,
+      "stage_epoch": 1,
+      "global_step": 41952,
+      "trainable_parameters": 2549000,
+      "train": {
+        "samples": 40000,
+        "loss": 0.26555764678493143,
+        "accuracy": 0.897175,
+        "precision_macro": 0.8971832226856676,
+        "recall_macro": 0.8971750000000001,
+        "f1_macro": 0.8971744678136049,
+        "per_class": {
+          "negative": {
+            "precision": 0.8989904063488874,
+            "recall": 0.8949,
+            "f1-score": 0.8969405397278809,
+            "support": 20000
+          },
+          "positive": {
+            "precision": 0.8953760390224479,
+            "recall": 0.89945,
+            "f1-score": 0.897408395899329,
+            "support": 20000
+          }
+        },
+        "confusion_matrix": [
+          [
+            17898,
+            2102
+          ],
+          [
+            2011,
+            17989
+          ]
+        ],
+        "objective": 0.28903911154717205
+      },
+      "validation": {
+        "samples": 5000,
+        "loss": 0.17785579200983048,
+        "accuracy": 0.9334,
+        "precision_macro": 0.9334305828619267,
+        "recall_macro": 0.9334,
+        "f1_macro": 0.9333988251552758,
+        "per_class": {
+          "negative": {
+            "precision": 0.9297897659658866,
+            "recall": 0.9376,
+            "f1-score": 0.9336785500896236,
+            "support": 2500
+          },
+          "positive": {
+            "precision": 0.9370713997579669,
+            "recall": 0.9292,
+            "f1-score": 0.9331191002209279,
+            "support": 2500
+          }
+        },
+        "confusion_matrix": [
+          [
+            2344,
+            156
+          ],
+          [
+            177,
+            2323
+          ]
+        ]
+      },
+      "seconds": 271.94787010003347,
+      "train_seconds": 259.17368300003,
+      "validation_seconds": 12.772796699951869,
+      "lr": [
+        2.3418855943564167e-09,
+        6.088902545250789e-09,
+        1.5831146617587e-08,
+        4.116098120589967e-08,
+        1.0701855113551262e-07
+      ],
+      "peak_cuda_mib": 717.84521484375
+    },
+    {
+      "run_id": "ulmfit",
+      "stage": "cls_last_two",
+      "task": "sentiment",
+      "epoch": 7,
+      "stage_epoch": 1,
+      "global_step": 44452,
+      "trainable_parameters": 13175048,
+      "train": {
+        "samples": 40000,
+        "loss": 0.2277841615336016,
+        "accuracy": 0.915075,
+        "precision_macro": 0.9150758726970223,
+        "recall_macro": 0.915075,
+        "f1_macro": 0.9150749553612735,
+        "per_class": {
+          "negative": {
+            "precision": 0.915677732712433,
+            "recall": 0.91435,
+            "f1-score": 0.9150133847039104,
+            "support": 20000
+          },
+          "positive": {
+            "precision": 0.9144740126816117,
+            "recall": 0.9158,
+            "f1-score": 0.9151365260186366,
+            "support": 20000
+          }
+        },
+        "confusion_matrix": [
+          [
+            18287,
+            1713
+          ],
+          [
+            1684,
+            18316
+          ]
+        ],
+        "objective": 0.2315358919914812
+      },
+      "validation": {
+        "samples": 5000,
+        "loss": 0.16261330281496048,
+        "accuracy": 0.942,
+        "precision_macro": 0.9420554514358281,
+        "recall_macro": 0.942,
+        "f1_macro": 0.9419981810629581,
+        "per_class": {
+          "negative": {
+            "precision": 0.9371044303797469,
+            "recall": 0.9476,
+            "f1-score": 0.9423229912490056,
+            "support": 2500
+          },
+          "positive": {
+            "precision": 0.9470064724919094,
+            "recall": 0.9364,
+            "f1-score": 0.9416733708769106,
+            "support": 2500
+          }
+        },
+        "confusion_matrix": [
+          [
+            2369,
+            131
+          ],
+          [
+            159,
+            2341
+          ]
+        ]
+      },
+      "seconds": 404.62734830001136,
+      "train_seconds": 391.8739001000067,
+      "validation_seconds": 12.752153999987058,
+      "lr": [
+        1.1709427971782083e-09,
+        3.0444512726253946e-09,
+        7.9155733087935e-09,
+        2.0580490602949836e-08,
+        5.350927556775631e-08
+      ],
+      "peak_cuda_mib": 1690.48974609375
+    },
+    {
+      "run_id": "ulmfit",
+      "stage": "cls_full",
+      "task": "sentiment",
+      "epoch": 8,
+      "stage_epoch": 1,
+      "global_step": 46952,
+      "trainable_parameters": 39302280,
+      "train": {
+        "samples": 40000,
+        "loss": 0.1845613341934979,
+        "accuracy": 0.935925,
+        "precision_macro": 0.9359254806078423,
+        "recall_macro": 0.935925,
+        "f1_macro": 0.9359249823393232,
+        "per_class": {
+          "negative": {
+            "precision": 0.9354677588532041,
+            "recall": 0.93645,
+            "f1-score": 0.9359586217235951,
+            "support": 20000
+          },
+          "positive": {
+            "precision": 0.9363832023624806,
+            "recall": 0.9354,
+            "f1-score": 0.9358913429550514,
+            "support": 20000
+          }
+        },
+        "confusion_matrix": [
+          [
+            18729,
+            1271
+          ],
+          [
+            1292,
+            18708
+          ]
+        ],
+        "objective": 0.18748711886517702
+      },
+      "validation": {
+        "samples": 5000,
+        "loss": 0.16447446381151676,
+        "accuracy": 0.9398,
+        "precision_macro": 0.9400450875119406,
+        "recall_macro": 0.9398,
+        "f1_macro": 0.9397916165846931,
+        "per_class": {
+          "negative": {
+            "precision": 0.9296600234466589,
+            "recall": 0.9516,
+            "f1-score": 0.9405020755089938,
+            "support": 2500
+          },
+          "positive": {
+            "precision": 0.9504301515772224,
+            "recall": 0.928,
+            "f1-score": 0.9390811576603926,
+            "support": 2500
+          }
+        },
+        "confusion_matrix": [
+          [
+            2379,
+            121
+          ],
+          [
+            180,
+            2320
+          ]
+        ]
+      },
+      "seconds": 590.3589929000009,
+      "train_seconds": 577.5813087999704,
+      "validation_seconds": 12.776201599976048,
+      "lr": [
+        2.122522941192771e-05,
+        5.518559647101205e-05,
+        0.0001434825508246313,
+        0.00037305463214404143,
+        0.0009699420435745078
+      ],
+      "peak_cuda_mib": 2648.3330078125
+    },
+    {
+      "run_id": "ulmfit",
+      "stage": "cls_full",
+      "task": "sentiment",
+      "epoch": 9,
+      "stage_epoch": 2,
+      "global_step": 49452,
+      "trainable_parameters": 39302280,
+      "train": {
+        "samples": 40000,
+        "loss": 0.16848410900789312,
+        "accuracy": 0.94425,
+        "precision_macro": 0.9442506397209212,
+        "recall_macro": 0.94425,
+        "f1_macro": 0.9442499799299928,
+        "per_class": {
+          "negative": {
+            "precision": 0.9447837404885863,
+            "recall": 0.94365,
+            "f1-score": 0.9442165299179508,
+            "support": 20000
+          },
+          "positive": {
+            "precision": 0.943717538953256,
+            "recall": 0.94485,
+            "f1-score": 0.9442834299420347,
+            "support": 20000
+          }
+        },
+        "confusion_matrix": [
+          [
+            18873,
+            1127
+          ],
+          [
+            1103,
+            18897
+          ]
+        ],
+        "objective": 0.17113990475144236
+      },
+      "validation": {
+        "samples": 5000,
+        "loss": 0.16269733918309212,
+        "accuracy": 0.9436,
+        "precision_macro": 0.9438909083456934,
+        "recall_macro": 0.9436,
+        "f1_macro": 0.943590757909776,
+        "per_class": {
+          "negative": {
+            "precision": 0.9552545155993432,
+            "recall": 0.9308,
+            "f1-score": 0.942868719611021,
+            "support": 2500
+          },
+          "positive": {
+            "precision": 0.9325273010920437,
+            "recall": 0.9564,
+            "f1-score": 0.9443127962085308,
+            "support": 2500
+          }
+        },
+        "confusion_matrix": [
+          [
+            2327,
+            173
+          ],
+          [
+            109,
+            2391
+          ]
+        ]
+      },
+      "seconds": 591.4867431999883,
+      "train_seconds": 578.7405846000183,
+      "validation_seconds": 12.74473289999878,
+      "lr": [
+        9.047669785696224e-06,
+        2.352394144281019e-05,
+        6.116224775130647e-05,
+        0.00015902184415339684,
+        0.00041345679479883176
+      ],
+      "peak_cuda_mib": 2663.369140625
+    },
+    {
+      "run_id": "ulmfit",
+      "stage": "cls_full",
+      "task": "sentiment",
+      "epoch": 10,
+      "stage_epoch": 3,
+      "global_step": 51952,
+      "trainable_parameters": 39302280,
+      "train": {
+        "samples": 40000,
+        "loss": 0.1329759255678393,
+        "accuracy": 0.95915,
+        "precision_macro": 0.9591619428021323,
+        "recall_macro": 0.95915,
+        "f1_macro": 0.9591497343711477,
+        "per_class": {
+          "negative": {
+            "precision": 0.9615036687104231,
+            "recall": 0.9566,
+            "f1-score": 0.9590455661937941,
+            "support": 20000
+          },
+          "positive": {
+            "precision": 0.9568202168938414,
+            "recall": 0.9617,
+            "f1-score": 0.9592539025485013,
+            "support": 20000
+          }
+        },
+        "confusion_matrix": [
+          [
+            19132,
+            868
+          ],
+          [
+            766,
+            19234
+          ]
+        ],
+        "objective": 0.13545350725101307
+      },
+      "validation": {
+        "samples": 5000,
+        "loss": 0.1733736965149641,
+        "accuracy": 0.9438,
+        "precision_macro": 0.9438057517225423,
+        "recall_macro": 0.9438,
+        "f1_macro": 0.9437998179114102,
+        "per_class": {
+          "negative": {
+            "precision": 0.9422080510163412,
+            "recall": 0.9456,
+            "f1-score": 0.9439009782391696,
+            "support": 2500
+          },
+          "positive": {
+            "precision": 0.9454034524287435,
+            "recall": 0.942,
+            "f1-score": 0.9436986575836507,
+            "support": 2500
+          }
+        },
+        "confusion_matrix": [
+          [
+            2364,
+            136
+          ],
+          [
+            145,
+            2355
+          ]
+        ]
+      },
+      "seconds": 589.7955109999748,
+      "train_seconds": 577.0056194000063,
+      "validation_seconds": 12.787287299986929,
+      "lr": [
+        2.2053677543618718e-10,
+        5.733956161374748e-10,
+        1.4908286019533687e-09,
+        3.876154365089601e-09,
+        1.0078001349026963e-08
+      ],
+      "peak_cuda_mib": 2642.744140625
+    }
+  ],
+  "best": {
+    "run_id": "ulmfit",
+    "stage": "cls_full",
+    "task": "sentiment",
+    "epoch": 10,
+    "stage_epoch": 3,
+    "global_step": 51952,
+    "trainable_parameters": 39302280,
+    "train": {
+      "samples": 40000,
+      "loss": 0.1329759255678393,
+      "accuracy": 0.95915,
+      "precision_macro": 0.9591619428021323,
+      "recall_macro": 0.95915,
+      "f1_macro": 0.9591497343711477,
+      "per_class": {
+        "negative": {
+          "precision": 0.9615036687104231,
+          "recall": 0.9566,
+          "f1-score": 0.9590455661937941,
+          "support": 20000
+        },
+        "positive": {
+          "precision": 0.9568202168938414,
+          "recall": 0.9617,
+          "f1-score": 0.9592539025485013,
+          "support": 20000
+        }
+      },
+      "confusion_matrix": [
+        [
+          19132,
+          868
+        ],
+        [
+          766,
+          19234
+        ]
+      ],
+      "objective": 0.13545350725101307
+    },
+    "validation": {
+      "samples": 5000,
+      "loss": 0.1733736965149641,
+      "accuracy": 0.9438,
+      "precision_macro": 0.9438057517225423,
+      "recall_macro": 0.9438,
+      "f1_macro": 0.9437998179114102,
+      "per_class": {
+        "negative": {
+          "precision": 0.9422080510163412,
+          "recall": 0.9456,
+          "f1-score": 0.9439009782391696,
+          "support": 2500
+        },
+        "positive": {
+          "precision": 0.9454034524287435,
+          "recall": 0.942,
+          "f1-score": 0.9436986575836507,
+          "support": 2500
+        }
+      },
+      "confusion_matrix": [
+        [
+          2364,
+          136
+        ],
+        [
+          145,
+          2355
+        ]
+      ]
+    },
+    "seconds": 589.7955109999748,
+    "train_seconds": 577.0056194000063,
+    "validation_seconds": 12.787287299986929,
+    "lr": [
+      2.2053677543618718e-10,
+      5.733956161374748e-10,
+      1.4908286019533687e-09,
+      3.876154365089601e-09,
+      1.0078001349026963e-08
+    ],
+    "peak_cuda_mib": 2642.744140625
+  },
+  "source_sha256": "6642fcb8b16670683257b9315ec35f0e117efeaad521bca21534de54a7aafa8a",
+  "parameters": {
+    "lm": 39287096,
+    "classifier": 39302280
+  },
+  "global_step": 51952,
+  "lm_best": {
+    "run_id": "ulmfit",
+    "stage": "lm_adapt",
+    "task": "lm",
+    "epoch": 4,
+    "stage_epoch": 3,
+    "global_step": 36952,
+    "trainable_parameters": 39287096,
+    "train": {
+      "samples": 11824624,
+      "loss": 4.1107930945276205,
+      "accuracy": 0.2953938323958546,
+      "perplexity": 60.99507325058145,
+      "objective": 4.2834647426021775
+    },
+    "validation": {
+      "samples": 1441440,
+      "loss": 3.9786241134193023,
+      "accuracy": 0.3112026862026862,
+      "perplexity": 53.44345149061701
+    },
+    "seconds": 1141.1283363000257,
+    "train_seconds": 1098.8549276000122,
+    "validation_seconds": 42.27223200001754,
+    "lr": [
+      1.0005708771720564e-08,
+      1.0005708771720564e-08,
+      1.0005708771720564e-08,
+      1.0005708771720564e-08
+    ],
+    "peak_cuda_mib": 1728.01416015625
+  },
+  "early_stopped": false,
+  "best_checkpoint": "D:\\Team\\Deep\\LAB3\\checkpoints\\ulmfit\\checkpoint_best.pth",
+  "best_checkpoint_sha256": "a61085dc3dcf91a8a419a8b08666b7f2077a7d46709c14e73ab97150e69a6903"
+}

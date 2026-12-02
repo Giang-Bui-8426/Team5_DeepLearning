@@ -1,0 +1,129 @@
+{
+  "run_id": "ulmfit",
+  "architecture": "ulmfit",
+  "max_length": null,
+  "checkpoint": "D:\\Team\\Deep\\LAB3\\checkpoints\\ulmfit\\checkpoint_best.pth",
+  "checkpoint_sha256": "a61085dc3dcf91a8a419a8b08666b7f2077a7d46709c14e73ab97150e69a6903",
+  "config": {
+    "family": "ulmfit",
+    "seed": 42,
+    "batch_size": 16,
+    "eval_batch_size": 32,
+    "seq_len": 72,
+    "max_len": 1440,
+    "lm_seq_len": 80,
+    "is_smoke": false,
+    "stages": [
+      [
+        "lm_warmup",
+        1,
+        0.01,
+        "freeze"
+      ],
+      [
+        "lm_adapt",
+        3,
+        0.001,
+        "all"
+      ],
+      [
+        "cls_head",
+        1,
+        0.02,
+        "freeze"
+      ],
+      [
+        "cls_last",
+        1,
+        0.01,
+        -2
+      ],
+      [
+        "cls_last_two",
+        1,
+        0.005,
+        -3
+      ],
+      [
+        "cls_full",
+        3,
+        0.001,
+        "all"
+      ]
+    ],
+    "pretrained": {
+      "url": "https://s3.amazonaws.com/fast-ai-modelzoo/wt103-fwd.tgz",
+      "weights": "ulmfit\\wt103-fwd\\lstm_fwd.pth",
+      "vocab": "ulmfit\\wt103-fwd\\itos_wt103.pkl",
+      "hashes": {
+        "ulmfit\\wt103-fwd\\lstm_fwd.pth": "e85be524395b5e05fff5589cb02316b329c15e787355f15f2e67478136829afe",
+        "ulmfit\\wt103-fwd\\itos_wt103.pkl": "9087d161c8df6c4eaeb01ab2df5df2f1f8a97c65277fad09613c912435887c50"
+      }
+    }
+  },
+  "best_epoch": 10,
+  "load_seconds": 3.1141537000075914,
+  "task_id": "bai2_best",
+  "status": "completed",
+  "data": {
+    "csv_sha256": "dfc447764f82be365fa9c2beef4e8df89d3919e3da95f5088004797d79695aa2",
+    "split_sha256": "1582a927432f95ad82c9dd49062ee0febd58c6a47763e6496c16c2a4d6d411c8"
+  },
+  "classes": [
+    "negative",
+    "positive"
+  ],
+  "metrics": {
+    "samples": 5000,
+    "loss": 0.16807064729370177,
+    "accuracy": 0.9474,
+    "precision_macro": 0.9474017896071585,
+    "recall_macro": 0.9474,
+    "f1_macro": 0.9473999473999475,
+    "per_class": {
+      "negative": {
+        "precision": 0.9482965931863727,
+        "recall": 0.9464,
+        "f1-score": 0.9473473473473474,
+        "support": 2500.0
+      },
+      "positive": {
+        "precision": 0.9465069860279441,
+        "recall": 0.9484,
+        "f1-score": 0.9474525474525475,
+        "support": 2500.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        2366,
+        134
+      ],
+      [
+        129,
+        2371
+      ]
+    ]
+  },
+  "forward_seconds": 24.257884900667705,
+  "evaluation_seconds": 24.829643799981568,
+  "device": "cuda",
+  "precision": "fp32",
+  "versions": {
+    "torch": "2.7.1+cu118",
+    "fastai": "2.8.7",
+    "fastcore": "1.8.16",
+    "transformers": "4.57.1",
+    "accelerate": "1.11.0",
+    "spacy": "3.8.7",
+    "numpy": "2.1.3",
+    "tokenizers": "0.22.1"
+  },
+  "peak_cuda_mib": 495.52978515625,
+  "artifact_hashes": {
+    "test_predictions.csv": "8e2b7273094c51e057f6667c5b2265765f753e4d198d37ffc0048501c67f547f",
+    "examples.json": "5d5551987fb325004e8c2c3c1aa42f69a219c8b0d53286b146d524ee6ad67773",
+    "confusion_matrix.png": "fe605b349f31f1fc874154f491582c48bac27e5b6c7d9fcee31378632bab56de",
+    "prediction_distribution.png": "e7401f2100087a266db571b2f66c8483dd71d9970c7f6d31761661afb8e50ee6"
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "created_utc": "2026-11-21T02:55:30.937471+00:00",
+  "split": "train_fit",
+  "source_sha256": "dfc447764f82be365fa9c2beef4e8df89d3919e3da95f5088004797d79695aa2",
+  "split_sha256": "1582a927432f95ad82c9dd49062ee0febd58c6a47763e6496c16c2a4d6d411c8",
+  "tokenizer_path": "D:\\Team\\Deep\\LAB3\\data\\pretrained\\hub\\models--distilbert--distilbert-base-uncased\\snapshots\\12040accade4e8a0f71eabdb258fecc2e7e948be\\tokenizer.json",
+  "tokenizer_sha256": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+  "script_sha256": "267919a86319c0f17713572f4d1d32c34f5852a95e62202c19a5d4fa909f85cc",
+  "terms": [
+    {
+      "term": "captures",
+      "negative_document_frequency": 39,
+      "positive_document_frequency": 264,
+      "positive_log_odds": 1.9128762844311415,
+      "positive_occurrences": 283,
+      "positive_lost_128": 148,
+      "positive_lost_256": 97,
+      "positive_lost_512": 39
+    },
+    {
+      "term": "beautifully",
+      "negative_document_frequency": 88,
+      "positive_document_frequency": 589,
+      "positive_log_odds": 1.921754169252011,
+      "positive_occurrences": 620,
+      "positive_lost_128": 340,
+      "positive_lost_256": 182,
+      "positive_lost_512": 66
+    },
+    {
+      "term": "is wonderful",
+      "negative_document_frequency": 28,
+      "positive_document_frequency": 193,
+      "positive_log_odds": 1.9236690987120317,
+      "positive_occurrences": 195,
+      "positive_lost_128": 93,
+      "positive_lost_256": 48,
+      "positive_lost_512": 15
+    },
+    {
+      "term": "wonderfully",
+      "negative_document_frequency": 55,
+      "positive_document_frequency": 391,
+      "positive_log_odds": 1.9705919059733148,
+      "positive_occurrences": 412,
+      "positive_lost_128": 214,
+      "positive_lost_256": 126,
+      "positive_lost_512": 45
+    },
+    {
+      "term": "is perfect",
+      "negative_document_frequency": 35,
+      "positive_document_frequency": 253,
+      "positive_log_odds": 1.9768100095217207,
+      "positive_occurrences": 268,
+      "positive_lost_128": 143,
+      "positive_lost_256": 66,
+      "positive_lost_512": 17
+    },
+    {
+      "term": "delightful",
+      "negative_document_frequency": 43,
+      "positive_document_frequency": 311,
+      "positive_log_odds": 1.9821579139428875,
+      "positive_occurrences": 334,
+      "positive_lost_128": 178,
+      "positive_lost_256": 96,
+      "positive_lost_512": 32
+    },
+    {
+      "term": "must see",
+      "negative_document_frequency": 85,
+      "positive_document_frequency": 611,
+      "positive_log_odds": 1.9941652197722393,
+      "positive_occurrences": 626,
+      "positive_lost_128": 385,
+      "positive_lost_256": 165,
+      "positive_lost_512": 54
+    },
+    {
+      "term": "perfection",
+      "negative_document_frequency": 26,
+      "positive_document_frequency": 209,
+      "positive_log_odds": 2.076782913821348,
+      "positive_occurrences": 222,
+      "positive_lost_128": 141,
+      "positive_lost_256": 81,
+      "positive_lost_512": 29
+    },
+    {
+      "term": "highly recommend",
+      "negative_document_frequency": 41,
+      "positive_document_frequency": 371,
+      "positive_log_odds": 2.2085271206440718,
+      "positive_occurrences": 382,
+      "positive_lost_128": 281,
+      "positive_lost_256": 118,
+      "positive_lost_512": 35
+    },
+    {
+      "term": "is amazing",
+      "negative_document_frequency": 26,
+      "positive_document_frequency": 244,
+      "positive_log_odds": 2.233044484847616,
+      "positive_occurrences": 263,
+      "positive_lost_128": 123,
+      "positive_lost_256": 65,
+      "positive_lost_512": 20
+    },
+    {
+      "term": "a must",
+      "negative_document_frequency": 70,
+      "positive_document_frequency": 642,
+      "positive_log_odds": 2.2388737291605785,
+      "positive_occurrences": 657,
+      "positive_lost_128": 407,
+      "positive_lost_256": 167,
+      "positive_lost_512": 52
+    },
+    {
+      "term": "well worth",
+      "negative_document_frequency": 28,
+      "positive_document_frequency": 349,
+      "positive_log_odds": 2.5228021304936217,
+      "positive_occurrences": 357,
+      "positive_lost_128": 255,
+      "positive_lost_256": 130,
+      "positive_lost_512": 43
+    }
+  ],
+  "summary": [
+    {
+      "label": "negative",
+      "max_length": 128,
+      "samples": 20000,
+      "reviews_with_cues": 502,
+      "total_cues": 580,
+      "kept_cues": 253,
+      "lost_cues": 327,
+      "lost_cue_fraction": 0.5637931034482758,
+      "reviews_lost_any": 282,
+      "reviews_lost_all": 271,
+      "lost_any_fraction_with_cues": 0.5617529880478087,
+      "lost_all_fraction_with_cues": 0.5398406374501992
+    },
+    {
+      "label": "negative",
+      "max_length": 256,
+      "samples": 20000,
+      "reviews_with_cues": 502,
+      "total_cues": 580,
+      "kept_cues": 412,
+      "lost_cues": 168,
+      "lost_cue_fraction": 0.2896551724137931,
+      "reviews_lost_any": 144,
+      "reviews_lost_all": 134,
+      "lost_any_fraction_with_cues": 0.2868525896414343,
+      "lost_all_fraction_with_cues": 0.26693227091633465
+    },
+    {
+      "label": "negative",
+      "max_length": 512,
+      "samples": 20000,
+      "reviews_with_cues": 502,
+      "total_cues": 580,
+      "kept_cues": 541,
+      "lost_cues": 39,
+      "lost_cue_fraction": 0.06724137931034482,
+      "reviews_lost_any": 35,
+      "reviews_lost_all": 31,
+      "lost_any_fraction_with_cues": 0.0697211155378486,
+      "lost_all_fraction_with_cues": 0.061752988047808766
+    },
+    {
+      "label": "positive",
+      "max_length": 128,
+      "samples": 20000,
+      "reviews_with_cues": 3490,
+      "total_cues": 4619,
+      "kept_cues": 1911,
+      "lost_cues": 2708,
+      "lost_cue_fraction": 0.5862740852998485,
+      "reviews_lost_any": 2076,
+      "reviews_lost_all": 1902,
+      "lost_any_fraction_with_cues": 0.5948424068767908,
+      "lost_all_fraction_with_cues": 0.5449856733524355
+    },
+    {
+      "label": "positive",
+      "max_length": 256,
+      "samples": 20000,
+      "reviews_with_cues": 3490,
+      "total_cues": 4619,
+      "kept_cues": 3278,
+      "lost_cues": 1341,
+      "lost_cue_fraction": 0.2903225806451613,
+      "reviews_lost_any": 1020,
+      "reviews_lost_all": 879,
+      "lost_any_fraction_with_cues": 0.2922636103151863,
+      "lost_all_fraction_with_cues": 0.2518624641833811
+    },
+    {
+      "label": "positive",
+      "max_length": 512,
+      "samples": 20000,
+      "reviews_with_cues": 3490,
+      "total_cues": 4619,
+      "kept_cues": 4172,
+      "lost_cues": 447,
+      "lost_cue_fraction": 0.0967741935483871,
+      "reviews_lost_any": 337,
+      "reviews_lost_all": 256,
+      "lost_any_fraction_with_cues": 0.09656160458452723,
+      "lost_all_fraction_with_cues": 0.07335243553008595
+    }
+  ],
+  "method": {
+    "selection": "12 highest positive document log-odds terms from existing train EDA",
+    "support": "total DF>=100 and each class DF>=25; +0.5 smoothing; 20k reviews per class",
+    "matching": "same WORD unigrams/bigrams as EDA; original-character offsets",
+    "unit": "cue occurrences, not WordPiece tokens; overlapping different phrases counted separately",
+    "boundary": "right truncation; max_length includes CLS/SEP; cue lost if end extends beyond retained content",
+    "denominator": "cue loss / all full-text cue occurrences; review loss / reviews containing at least one cue",
+    "inference": false,
+    "semantic_importance": false
+  }
+}

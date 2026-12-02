@@ -1,0 +1,23 @@
+{
+  "run": "cnn_regression",
+  "task": "regression",
+  "score": 0.9305635681519733,
+  "metrics": {
+    "n": 2960,
+    "mae": 24.345554972192165,
+    "rmse": 59.22445841887597,
+    "r2": 0.5877391529175638,
+    "bias": -3.18098575609789,
+    "peak_mae": 137.54774491981811,
+    "peak_n": 238,
+    "loss": 0.6408606168386098,
+    "mse_wh2": 3507.5364750091685
+  },
+  "checkpoint_sha256": "6907831cebcd2ab77f761ee14b8abfe68a140dd6ed5aebc447802622629c8879",
+  "fingerprint": {
+    "csv_sha256": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d",
+    "split_sha256": "056434e46b68ce96b4abc9c08e2c592070acaf4a1b923a821519e14fbef47a4a",
+    "rf_sha256": "b8238954c97801351a19c883e7ac43136306210ed566a258c0f735b563839966"
+  },
+  "selected_at": "2026-11-28T05:12:40+07:00"
+}

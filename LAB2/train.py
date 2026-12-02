@@ -373,6 +373,7 @@ def main():
                 raise ValueError('Resume config/source mismatch')
             del cp
     try:
+        print('Training augmentation: '+json.dumps(AUGMENTATION,ensure_ascii=False),flush=True)
         preview = root/'reports/augmentation_preview.png'
         if not preview.exists():
             augmentation_preview(preview,args.data_dir.resolve())

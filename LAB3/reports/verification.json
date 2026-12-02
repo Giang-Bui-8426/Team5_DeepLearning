@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "data": {
+    "csv_sha256": "dfc447764f82be365fa9c2beef4e8df89d3919e3da95f5088004797d79695aa2",
+    "split_sha256": "1582a927432f95ad82c9dd49062ee0febd58c6a47763e6496c16c2a4d6d411c8"
+  },
+  "full_runs_completed": [
+    "ulmfit",
+    "distilbert_256",
+    "distilbert_512"
+  ],
+  "train_validation_counts_verified": true,
+  "checkpoint_hashes_verified": true,
+  "selection_verified": true,
+  "pair_initialization_and_config_verified": true,
+  "test_indices_labels_and_metrics_verified": true,
+  "source_syntax_verified": true,
+  "paired_test": {
+    "both_correct": 4267,
+    "only_bai1_correct": 117,
+    "only_bai2_correct": 470,
+    "both_wrong": 146
+  },
+  "independent_raw_logit_ce": {
+    "bai1_pretrained": {
+      "samples": 5000,
+      "recomputed_ce": 0.4839159395337105,
+      "reported_ce": 0.4839159371256828,
+      "absolute_ce_difference": 2.4080276661564426e-09,
+      "max_probability_difference": 0.0,
+      "status": "passed"
+    },
+    "bai2_best": {
+      "samples": 5000,
+      "recomputed_ce": 0.16807063236236572,
+      "reported_ce": 0.16807064729370177,
+      "absolute_ce_difference": 1.4931336056456246e-08,
+      "max_probability_difference": 0.0,
+      "status": "passed"
+    }
+  }
+}

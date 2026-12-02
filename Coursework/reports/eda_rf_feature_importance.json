@@ -1,0 +1,260 @@
+{
+  "csv_sha256": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d",
+  "split_sha256": "056434e46b68ce96b4abc9c08e2c592070acaf4a1b923a821519e14fbef47a4a",
+  "split": "train",
+  "target": "Appliances_r - Appliances_r-1 (Wh)",
+  "input": "rows [r-12,r); flatten lag-major, then sum MDI over 12 lags per feature",
+  "score": "normalized mean decrease in impurity (squared error); 37 feature scores sum to 1",
+  "features": [
+    "Appliances",
+    "lights",
+    "T1",
+    "RH_1",
+    "T2",
+    "RH_2",
+    "T3",
+    "RH_3",
+    "T4",
+    "RH_4",
+    "T5",
+    "RH_5",
+    "T6",
+    "RH_6",
+    "T7",
+    "RH_7",
+    "T8",
+    "RH_8",
+    "T9",
+    "RH_9",
+    "Press_mm_hg",
+    "Windspeed",
+    "Tdewpoint",
+    "hour_sin",
+    "hour_cos",
+    "T_inside_minus_T6",
+    "monday_hour_sin",
+    "monday_hour_cos",
+    "saturday_hour_sin",
+    "saturday_hour_cos",
+    "other_days_hour_sin",
+    "other_days_hour_cos",
+    "Appliances_lag144",
+    "Appliances_direction_2h",
+    "Appliances_volatility_2h",
+    "T_inside_mean",
+    "RH_inside_mean"
+  ],
+  "feature_count": 37,
+  "window": 12,
+  "warmup_rows": 144,
+  "first_target_row": 156,
+  "last_target_row": 13813,
+  "samples": 13658,
+  "first_target_time": "2016-01-12 19:00:00",
+  "last_target_time": "2016-04-16 15:10:00",
+  "sklearn_version": "1.6.0",
+  "definitions": {
+    "Appliances_lag144": "A(t-144)",
+    "Appliances_direction_2h": "sign(A(t)-A(t-12))",
+    "Appliances_volatility_2h": "std(A(t-12),...,A(t)); 13 observed points including both endpoints; ddof=0",
+    "T_inside_mean": "mean(T1,T2,T3,T4,T5,T7,T8,T9)",
+    "RH_inside_mean": "mean(RH_1,RH_2,RH_3,RH_4,RH_5,RH_7,RH_8,RH_9)"
+  },
+  "parameters": {
+    "n_estimators": 200,
+    "max_depth": 14,
+    "min_samples_leaf": 5,
+    "max_features": "sqrt",
+    "bootstrap": true,
+    "random_state": 42,
+    "n_jobs": 2
+  },
+  "ranking": [
+    {
+      "rank": 1,
+      "feature": "Appliances",
+      "score": 0.2593227956178775
+    },
+    {
+      "rank": 2,
+      "feature": "Appliances_volatility_2h",
+      "score": 0.09691672517485689
+    },
+    {
+      "rank": 3,
+      "feature": "hour_sin",
+      "score": 0.031997515559686565
+    },
+    {
+      "rank": 4,
+      "feature": "Appliances_lag144",
+      "score": 0.030903506606339445
+    },
+    {
+      "rank": 5,
+      "feature": "RH_2",
+      "score": 0.026755982358392164
+    },
+    {
+      "rank": 6,
+      "feature": "hour_cos",
+      "score": 0.025738549427072526
+    },
+    {
+      "rank": 7,
+      "feature": "other_days_hour_sin",
+      "score": 0.025486610006977776
+    },
+    {
+      "rank": 8,
+      "feature": "RH_5",
+      "score": 0.025220994111063436
+    },
+    {
+      "rank": 9,
+      "feature": "Press_mm_hg",
+      "score": 0.023851990289277515
+    },
+    {
+      "rank": 10,
+      "feature": "RH_6",
+      "score": 0.023778434789004824
+    },
+    {
+      "rank": 11,
+      "feature": "T_inside_minus_T6",
+      "score": 0.021577046540153653
+    },
+    {
+      "rank": 12,
+      "feature": "RH_3",
+      "score": 0.02145250707564225
+    },
+    {
+      "rank": 13,
+      "feature": "RH_1",
+      "score": 0.021215743449277295
+    },
+    {
+      "rank": 14,
+      "feature": "T3",
+      "score": 0.020009302789095573
+    },
+    {
+      "rank": 15,
+      "feature": "T2",
+      "score": 0.019692432455519583
+    },
+    {
+      "rank": 16,
+      "feature": "T6",
+      "score": 0.019649304386621116
+    },
+    {
+      "rank": 17,
+      "feature": "T4",
+      "score": 0.019560959162729725
+    },
+    {
+      "rank": 18,
+      "feature": "Tdewpoint",
+      "score": 0.019168621954295043
+    },
+    {
+      "rank": 19,
+      "feature": "Windspeed",
+      "score": 0.01909602381831828
+    },
+    {
+      "rank": 20,
+      "feature": "RH_9",
+      "score": 0.018670992681709676
+    },
+    {
+      "rank": 21,
+      "feature": "RH_8",
+      "score": 0.018562105841117622
+    },
+    {
+      "rank": 22,
+      "feature": "RH_inside_mean",
+      "score": 0.018092451614515552
+    },
+    {
+      "rank": 23,
+      "feature": "T8",
+      "score": 0.017093423438947437
+    },
+    {
+      "rank": 24,
+      "feature": "RH_7",
+      "score": 0.0168866351872723
+    },
+    {
+      "rank": 25,
+      "feature": "T_inside_mean",
+      "score": 0.016750620513465993
+    },
+    {
+      "rank": 26,
+      "feature": "RH_4",
+      "score": 0.016306881536195975
+    },
+    {
+      "rank": 27,
+      "feature": "T1",
+      "score": 0.01554485230337145
+    },
+    {
+      "rank": 28,
+      "feature": "Appliances_direction_2h",
+      "score": 0.015495985511937666
+    },
+    {
+      "rank": 29,
+      "feature": "monday_hour_cos",
+      "score": 0.01434401308585732
+    },
+    {
+      "rank": 30,
+      "feature": "T7",
+      "score": 0.01389048654896839
+    },
+    {
+      "rank": 31,
+      "feature": "T5",
+      "score": 0.013414000207770704
+    },
+    {
+      "rank": 32,
+      "feature": "T9",
+      "score": 0.01340062816371721
+    },
+    {
+      "rank": 33,
+      "feature": "other_days_hour_cos",
+      "score": 0.013079913795842876
+    },
+    {
+      "rank": 34,
+      "feature": "monday_hour_sin",
+      "score": 0.010002089145252335
+    },
+    {
+      "rank": 35,
+      "feature": "lights",
+      "score": 0.008796835008491728
+    },
+    {
+      "rank": 36,
+      "feature": "saturday_hour_sin",
+      "score": 0.004847838057348414
+    },
+    {
+      "rank": 37,
+      "feature": "saturday_hour_cos",
+      "score": 0.003425201786016117
+    }
+  ],
+  "top20_score_sum": 0.770066038253911
+}

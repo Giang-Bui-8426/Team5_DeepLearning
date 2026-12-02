@@ -5,7 +5,7 @@ Phát triển từ EDA Fashion-MNIST của LAB1, giữ phong cách báo cáo HTM
 
     python EDA.py
     python EDA.py --tsne-samples 0
-    python EDA.py --knn-train 3000 --knn-val 1000
+    python EDA.py --tsne-variance 0.99
     python EDA.py --out reports/eda_report.html
 
 Đầu ra mặc định:
@@ -38,7 +38,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.lines import Line2D
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
+from PIL import Image
+from threadpoolctl import threadpool_limits
 
 ROOT = Path(__file__).resolve().parent
 CLASSES = ['airplane', 'automobile', 'bird', 'cat', 'deer', 'dog', 'frog', 'horse', 'ship', 'truck']
@@ -53,6 +54,17 @@ FEATS = [('brightness', 'Độ sáng (luma)'), ('contrast','Độ tương phản
          ('green','Mean kênh G'), ('blue','Mean kênh B')]
 SECTIONS = []
 INSIGHTS = []
+FIGURES = []
+FIGURE_NAMES = {
+    'phan-phoi-lop':['eda_class_distribution.png'], 'anh-mau':['eda_class_gallery.png'],
+    'rgb':['eda_rgb_histograms.png'],
+    'dac-trung-anh':['eda_class_feature_boxplots.png','eda_feature_correlations.png'],
+    'anh-trung-binh':['eda_rgb_prototypes.png','eda_spatial_profiles.png'],
+    'tuong-dong-lop':['eda_prototype_similarity.png'],
+    'pca':['eda_pca_variance_projection.png','eda_pca_reconstruction.png'],
+    'tsne':['eda_tsne_clusters.png'], 'train-test':['eda_distribution_shift.png'],
+    'augmentation':['eda_augmentation_preview.png'], 'cnn-input':['eda_cnn_preprocessing.png']}
+FIGURE_DIR = ROOT/'Docs/assets'
 _T0 = time.perf_counter()
 
 plt.rcParams.update({
@@ -112,10 +124,15 @@ def table(headers, rows, sortable=True):
     return '<div class="tbl-wrap"><table class="'+('sortable' if sortable else '')+'"><thead><tr>'+header+'</tr></thead><tbody>'+''.join(cells)+'</tbody></table></div>'
 
 
-def fig_html(fig, caption='', dpi=130):
+def fig_html(fig, caption='', dpi=200):
     buf=io.BytesIO()
     fig.savefig(buf, format='png', dpi=dpi)
     plt.close(fig)
+    sid=SECTIONS[-1]['id'];index=sum(f['section']==sid for f in FIGURES)
+    name=FIGURE_NAMES[sid][index]
+    FIGURE_DIR.mkdir(parents=True,exist_ok=True)
+    (FIGURE_DIR/name).write_bytes(buf.getvalue())
+    FIGURES.append(dict(section=sid,file=name,caption=caption))
     img=base64.b64encode(buf.getvalue()).decode('ascii')
     cap='<figcaption>'+caption+'</figcaption>' if caption else ''
     return f'<figure class="fig"><img loading="lazy" src="data:image/png;base64,{img}" alt="{esc(re.sub("<[^>]+>","",caption))[:240]}" title="Bấm để phóng to">{cap}</figure>'
@@ -182,8 +199,8 @@ def load_cifar10(data_dir:Path):
         from torchvision.datasets import CIFAR10
     except Exception as e:
         raise RuntimeError(f'Không import được torchvision.datasets.CIFAR10: {e}. Hãy cài PyTorch/torchvision tương thích.') from e
-    train=CIFAR10(root=str(data_dir), train=True, download=True)
-    test=CIFAR10(root=str(data_dir), train=False, download=True)
+    train=CIFAR10(root=str(data_dir), train=True, download=False)
+    test=CIFAR10(root=str(data_dir), train=False, download=False)
     xtr=np.asarray(train.data,dtype=np.uint8)
     ytr=np.asarray(train.targets,dtype=np.int64)
     xte=np.asarray(test.data,dtype=np.uint8)
@@ -232,18 +249,6 @@ def load_or_create_split(y,path,seed=42,save=True):
                             seed=np.asarray(seed),method=np.asarray('numpy_stratified_per_class'))
         log(f'Đã lưu split: {path}')
     return expected_tr,expected_val,'created_seed_'+str(seed)
-
-
-def pooled_rgb(x, out=8, batch=1024):
-    """Ảnh 32x32 RGB -> đặc trưng 8x8 RGB, average pool 4x4, không resize dataset gốc."""
-    assert H%out==0 and W%out==0
-    s=H//out
-    desc=np.empty((len(x),out*out*C),dtype=np.float32)
-    for st in range(0,len(x),batch):
-        a=x[st:st+batch].astype(np.float32)/255.0
-        d=a.reshape(-1,out,s,out,s,C).mean(axis=(2,4))
-        desc[st:st+len(a)]=d.reshape(-1,out*out*C)
-    return desc
 
 
 def extract_features(x,chunk=512):
@@ -304,8 +309,8 @@ def prepare(args, *, loader=load_cifar10):
     log('Tính đặc trưng RGB và texture theo batch ...')
     c.F=extract_features(xtr)
     c.Fte=extract_features(xte)
-    log('Tạo descriptor RGB 8×8 bằng average pooling ...')
-    c.Z=pooled_rgb(xtr);c.Zte=pooled_rgb(xte)
+    log('Giữ đủ 32×32×3 = 3.072 giá trị RGB/ảnh; không pooling ...')
+    c.Z=xtr.reshape(len(xtr),H*W*C).astype(np.float32)/255
     c.mu=c.Z[tr].mean(axis=0,dtype=np.float64).astype(np.float32)
     c.mus=np.stack([c.Z[i].mean(0) for i in c.fitidx])
     return c
@@ -381,13 +386,19 @@ def sec_gallery(c,per_class=35):
     panels += ['<div data-panel="'+str(k)+'" hidden><div class="thumbs big">'+
                ''.join(px_img(c.xtr[int(i)],CLASSES[k],72) for i in picks[k])+'</div></div>' for k in range(K)]
     add('<div class="gallery"><div class="chips" role="group" aria-label="Lọc lớp">'+''.join(chips)+'</div>'+''.join(panels)+'</div>')
+    fig,axes=new_fig(K,8,w=12,h=13)
+    for k in range(K):
+        for j,ax in enumerate(axes[k]):
+            ax.imshow(c.xtr[picks[k][j]],interpolation='nearest');hide_frame(ax)
+            if j==0:ax.set_ylabel(CLASSES[k],fontsize=9,color=CLASS_COLORS[k])
+    add(fig_html(fig,'Ảnh RGB gốc 32×32 từ train fit, phóng to nearest-neighbor để giữ pixel; không average-pool trước khi hiển thị hoặc phân tích.'))
     add(para('Lưu ý: ảnh ô tô / xe tải, mèo / chó, hoặc chim / máy bay có thể giống nhau về hình dạng thô. '
              'Đối với CNN, bối cảnh, cạnh và texture đều có thể ảnh hưởng đến dự đoán; ảnh minh họa không đủ để đo accuracy.'))
 
 
 def sec_rgb(c):
     add_section('rgb','Thống kê RGB và chuẩn hóa',
-        'Thống kê mean/std riêng từng kênh trên <b>train fit</b> (45k), để không đưa thông tin validation/test vào bước fit preprocessing của custom CNN.')
+        'Thống kê toàn bộ pixel RGB gốc của <b>train fit</b> (45k). Pretrained sử dụng normalization gắn với weights, không thay bằng thống kê Test.')
     mu,sd=channel_stats(c.xtr,c.tr)
     mu_te,sd_te=channel_stats(c.xte,np.arange(len(c.xte)))
     c.m['normalization']={'train_mean':mu.tolist(),'train_std':sd.tolist(),
@@ -395,26 +406,21 @@ def sec_rgb(c):
                           'scope':'train_fit_only'}
     add(stats([(f'{mu[i]:.4f} / {sd[i]:.4f}',f'Mean / Std kênh {"RGB"[i]}') for i in range(C)]+[
         ('Train fit','nguồn thống kê chuẩn hóa')]))
-    # Histogram xấp xỉ bằng mẫu pixel ngẫu nhiên có seed để tránh lưu/cộng mọi pixel.
-    ntr=min(6000,len(c.tr));nte=min(1500,len(c.yte))
-    seltr=c.rng.choice(c.tr,ntr,replace=False);selte=c.rng.choice(len(c.yte),nte,replace=False)
     fig,axes=new_fig(1,3,w=17.5,h=4.5)
     for ch,(ax,name,col) in enumerate(zip(axes,['Red','Green','Blue'],['#ff7875','#80cc9f','#78aeff'])):
-        p=np.bincount(c.xtr[seltr,:,:,ch].ravel(),minlength=256)
-        q=np.bincount(c.xte[selte,:,:,ch].ravel(),minlength=256)
+        p=np.bincount(c.xtr[c.tr,:,:,ch].ravel(),minlength=256)
+        q=np.bincount(c.xte[:,:,:,ch].ravel(),minlength=256)
         ax.plot(np.arange(256),p/p.sum(),color=col,lw=1.8,label='train fit')
         ax.plot(np.arange(256),q/q.sum(),color='#f2b84b',alpha=.85,lw=1.2,label='test (tham khảo)')
         ax.set_title(name);ax.set_xlabel('pixel 0–255');ax.set_ylabel('tần suất');ax.grid(axis='y');ax.legend()
-    add(fig_html(fig,f'Histogram từng kênh, lấy mẫu ngẫu nhiên có seed: {fmt(ntr)} ảnh train fit và {fmt(nte)} ảnh test. Mean/std trong bảng tính trên toàn bộ train fit, không phải mẫu histogram.'))
+    add(fig_html(fig,'Histogram dùng toàn bộ pixel 45.000 ảnh train fit và 10.000 ảnh test gốc; Test chỉ mô tả. Mean/std cũng tính trên toàn bộ pixel trong mỗi tập.'))
     rows=[]
     for ch,name in enumerate(('Red','Green','Blue')):
         rows.append([name,(f'{mu[ch]:.5f}',float(mu[ch])),(f'{sd[ch]:.5f}',float(sd[ch])),
                      (f'{mu_te[ch]:.5f}',float(mu_te[ch])),(f'{sd_te[ch]:.5f}',float(sd_te[ch]))])
     add(table(['Kênh','Train mean','Train std','Test mean (tham khảo)','Test std'],rows))
     norm=', '.join(f'{x:.4f}' for x in mu);std=', '.join(f'{x:.4f}' for x in sd)
-    add(note(f'Cho custom CNN dùng <code>ToTensor()</code> và <code>Normalize(({norm}), ({std}))</code> nếu muốn chuẩn hóa theo dữ liệu. '
-             'Với ResNet18 / MobileNet pretrained, <b>ưu tiên đúng preprocessing gắn với weights API</b> (resize/interpolation/mean/std), '
-             'không tự thay bằng thống kê CIFAR-10 nếu chưa thiết kế thí nghiệm riêng.', 'good'))
+    add(note('ResNet18 / VGG16 / DenseNet121 dùng đúng resize/interpolation/mean/std của weights đã khóa. Thống kê CIFAR-10 ở đây dùng mô tả dữ liệu, không tự thay normalization pretrained.', 'good'))
     INSIGHTS.append(('info',f'<b>Chuẩn hóa RGB</b>: mean train fit = ({norm}), std = ({std}); không sử dụng official test để tính normalization.'))
 
 
@@ -441,6 +447,9 @@ def sec_features(c):
     fig.colorbar(im,ax=ax,shrink=.85,label='Pearson r')
     add(fig_html(fig,'Tương quan Pearson trên train fit. Giá trị tương quan cao không chứng minh quan hệ nhân quả hay mức độ quan trọng của CNN.'))
     c.m['feature_mean_by_class']={key:[float(np.mean(c.F[key][idx])) for idx in c.fitidx] for key,_ in FEATS}
+    c.m['feature_summary_train']={key:dict(zip(['min','p01','p05','p25','median','p75','p95','p99','max'],
+        map(float,np.percentile(c.F[key][c.tr],[0,1,5,25,50,75,95,99,100]))),mean=float(c.F[key][c.tr].mean()),
+        std=float(c.F[key][c.tr].std())) for key,_ in FEATS}
     c.m['feature_correlations_train']={keys[i]+'__'+keys[j]:float(M[i,j]) for i in range(len(keys)) for j in range(i+1,len(keys))}
     INSIGHTS.append(('info','<b>Màu và texture đều thay đổi theo lớp</b>; đây là động cơ hợp lý để CNN học đặc trưng không gian, nhưng phải kiểm chứng bằng thí nghiệm train/validation.'))
 
@@ -481,7 +490,7 @@ def sec_means(c):
 
 def sec_similarity(c):
     add_section('tuong-dong-lop','Độ tương đồng các lớp trong không gian màu',
-        'So sánh trung bình descriptor RGB 8×8 (average pooling), không phải embedding học được từ CNN. Kết quả chỉ có ý nghĩa mô tả.')
+        'So sánh prototype trên đủ 32×32×3 = 3.072 giá trị RGB gốc; không phải embedding học được từ CNN.')
     Z=c.mus.astype(np.float64)
     grand=c.mu.astype(np.float64)
     D=Z-grand;nrm=np.linalg.norm(D,axis=1)
@@ -490,38 +499,43 @@ def sec_similarity(c):
     fig,axes=new_fig(1,2,w=16.8,h=7)
     im=axes[0].imshow(cos,cmap=DIV,vmin=-1,vmax=1)
     annotate_heat(axes[0],im,cos);axes[0].set_title('Cosine của prototype đã center');fig.colorbar(im,ax=axes[0],shrink=.75)
-    im=axes[1].imshow(eu,cmap='viridis_r');annotate_heat(axes[1],im,eu);axes[1].set_title('Euclidean trên RGB 8×8');fig.colorbar(im,ax=axes[1],shrink=.75)
+    im=axes[1].imshow(eu,cmap='viridis_r');annotate_heat(axes[1],im,eu);axes[1].set_title('Euclidean trên RGB 32×32×3');fig.colorbar(im,ax=axes[1],shrink=.75)
     for ax in axes:
         ax.set_xticks(range(K),CLASSES,rotation=40,ha='right');ax.set_yticks(range(K),CLASSES)
-    add(fig_html(fig,'Khoảng cách dựa trên 192 chiều ảnh màu thu nhỏ; nhỏ hơn nghĩa là prototype gần nhau theo phép đo này, không dự báo chắc chắn cặp lớp CNN dễ nhầm.'))
+    add(fig_html(fig,'Khoảng cách dùng đủ 3.072 chiều RGB gốc, không pooling. Prototype gần nhau là giả thuyết để xem lỗi trên validation; không dự báo chắc chắn cặp lớp CNN dễ nhầm.'))
     pairs=sorted((float(eu[i,j]),i,j) for i in range(K) for j in range(i+1,K))[:7]
     add(h3('Bảy cặp prototype gần nhất'))
     add(table(['Cặp lớp','Khoảng cách Euclid','Cosine'],
               [[cname(i)+' ↔ '+cname(j),(f'{d:.3f}',d),(f'{cos[i,j]:.3f}',float(cos[i,j]))] for d,i,j in pairs]))
     c.m['closest_prototypes']=[{'a':CLASSES[i],'b':CLASSES[j],'distance':d,'cosine':float(cos[i,j])} for d,i,j in pairs]
-    INSIGHTS.append(('info','<b>Độ giống prototype</b> được đo trên ảnh RGB 8×8, khác đặc trưng learned trong CNN; không tự suy ra confusion matrix từ số đo này.'))
+    INSIGHTS.append(('info','Prototype dùng toàn bộ RGB gốc; không tự suy ra confusion matrix từ khoảng cách màu.'))
 
 
 def compute_pca(c):
-    """PCA trên descriptor 8x8x3=192 chiều của TRAIN FIT בלבד (không fit từ val/test)."""
-    X=(c.Z[c.tr]-c.mu).astype(np.float32)
-    cov=(X.T@X)/(len(X)-1)
-    ev,V=np.linalg.eigh(cov.astype(np.float64))
+    """Centered, unwhitened PCA on ALL train-fit original RGB pixels."""
+    cov=np.zeros((H*W*C,H*W*C),dtype=np.float64)
+    for start in range(0,len(c.tr),2048):
+        X=c.Z[c.tr[start:start+2048]].astype(np.float64)-c.mu
+        cov+=X.T@X
+    cov/=len(c.tr)-1
+    ev,V=np.linalg.eigh(cov)
     order=np.argsort(ev)[::-1]
     c.ev=np.maximum(ev[order],0);c.V=V[:,order].astype(np.float32)
     c.evr=c.ev/np.sum(c.ev);c.cum=np.cumsum(c.evr)
-    c.pca_train=(c.Z[c.tr]-c.mu)@c.V[:,:50]
-    del X
+    c.m['pca_numerics']={'covariance_trace':float(np.trace(cov)),
+        'sum_eigenvalues':float(c.ev.sum()),'orthogonality_max_error':float(np.max(np.abs(c.V.T@c.V-np.eye(len(c.V)))))}
 
 
 def sec_pca(c):
-    add_section('pca','PCA trên đặc trưng RGB thu nhỏ',
-        'Ảnh gốc có 3.072 giá trị. Để EDA chạy được trên máy phổ thông, PCA dùng ảnh được average-pool thành 8×8×3 = 192 chiều; đây KHÔNG phải PCA trên 3.072 pixel gốc.')
+    add_section('pca','PCA trên toàn bộ pixel RGB gốc',
+        'Mỗi ảnh giữ đủ 32×32×3 = 3.072 giá trị RGB/255, không pooling/resize. Center và covariance fit trên toàn bộ 45.000 train fit; không standardize từng pixel, không whitening, không fit Validation/Test.')
     ks={str(p):int(np.searchsorted(c.cum,p/100)+1) for p in (90,95,99)}
-    c.m['pca']={'representation':'RGB average pool 32x32 -> 8x8x3 (192 dimensions)',
+    c.m['pca']={'representation':'Original RGB 32x32x3 flattened (3072 dimensions), pixel / 255, no pooling',
                  'fit_scope':'train_fit_only','components_for_variance_pct':ks,
                  'pc1_variance_pct':float(c.evr[0]*100),
-                 'n_dimensions':c.Z.shape[1]}
+                 'n_dimensions':c.Z.shape[1],'fit_samples':len(c.tr),
+                 'explained_variance_ratio':c.evr.tolist(),'cumulative_explained_variance':c.cum.tolist(),
+                 'whiten':False,'centered':True,'pixel_standardization':False}
     add(stats([(str(ks['90']),'PC giữ 90% phương sai'),(str(ks['95']),'PC giữ 95%'),
                (str(ks['99']),'PC giữ 99%'),(f'{c.evr[0]*100:.1f}%','phương sai PC1')]))
     fig,axes=new_fig(1,3,w=18,h=5,gridspec_kw={'width_ratios':[1,1,1.2]})
@@ -537,24 +551,23 @@ def sec_pca(c):
     axes[2].set_title('PCA 2D (train fit, sample)');axes[2].set_xlabel('PC1');axes[2].set_ylabel('PC2');axes[2].grid()
     legend(fig,ncol=5,y=-.055)
     add(fig_html(fig,'PCA fit trên train fit; scatter là mẫu cân bằng lớp. Phân cụm 2D không đo được accuracy của CNN.'))
-    add(h3('Tái tạo ảnh từ descriptor 8×8 và PCA'))
+    add(h3('Tái tạo ảnh RGB 32×32 từ PCA'))
     select_cls=[0,2,3,5,8]
-    ks2=[1,5,20,50,100]
-    fig,axes=new_fig(len(select_cls),len(ks2)+2,w=14.2,h=1.6*len(select_cls))
+    ks2=[1,ks['90'],ks['95'],ks['99']]
+    fig,axes=new_fig(len(select_cls),len(ks2)+1,w=12,h=1.6*len(select_cls))
+    reconstruction_errors={str(kk):[] for kk in ks2}
     for r,k in enumerate(select_cls):
         i=int(c.validx[k][0]);z=c.Z[i]
         axes[r,0].imshow(c.xtr[i]);hide_frame(axes[r,0])
         if r==0:axes[r,0].set_title('32×32 gốc',fontsize=8.8,loc='center')
         axes[r,0].set_ylabel(CLASSES[k],fontsize=9,color=CLASS_COLORS[k])
-        pooled=z.reshape(8,8,3)
-        axes[r,1].imshow(pooled);hide_frame(axes[r,1])
-        if r==0:axes[r,1].set_title('Pool 8×8',fontsize=8.8,loc='center')
         for j,kk in enumerate(ks2):
             rec=c.mu+(z-c.mu)@c.V[:,:kk]@c.V[:,:kk].T
-            axes[r,j+2].imshow(np.clip(rec.reshape(8,8,3),0,1));hide_frame(axes[r,j+2])
-            if r==0:axes[r,j+2].set_title(f'PC {kk}',fontsize=8.8,loc='center')
-    add(fig_html(fig,'Các ảnh PCA chỉ tái tạo descriptor 8×8, không tái tạo chi tiết 32×32 gốc. Những thay đổi về độ sắc nét là do cả pooling lẫn PCA.'))
-    INSIGHTS.append(('info',f'<b>Giảm chiều mô tả</b>: descriptor 192 chiều cần {ks["95"]} PC để giữ 95% phương sai; không diễn giải thành số kênh hoặc layer CNN cần dùng.'))
+            reconstruction_errors[str(kk)].append(float(np.mean((rec-z)**2)))
+            axes[r,j+1].imshow(np.clip(rec.reshape(H,W,C),0,1),interpolation='nearest');hide_frame(axes[r,j+1])
+            if r==0:axes[r,j+1].set_title(f'{kk} PC',fontsize=8.8,loc='center')
+    c.m['pca']['reconstruction_mse_validation_examples']={k:float(np.mean(v)) for k,v in reconstruction_errors.items()}
+    add(fig_html(fig,'Tái tạo đủ 32×32 RGB: gốc, 1 PC và số PC đạt 90%/95%/99% phương sai train. Ví dụ lấy từ validation, chỉ transform; không có bước pooling làm mất chi tiết trước PCA.'))
 
 
 def sec_tsne(c):
@@ -565,7 +578,7 @@ def sec_tsne(c):
         c.m['tsne']={'status':'disabled','samples':0}
         return
     add_section('tsne','Bản đồ t-SNE',
-                't-SNE trên một mẫu ảnh train fit. Chỉ giúp quan sát cấu trúc lân cận của descriptor RGB 8×8, không đo hiệu năng CNN.')
+                't-SNE trên mẫu cân bằng lớp của train fit; đầu vào là các PC giữ mức phương sai tích lũy đã chọn từ đủ 3.072 giá trị RGB gốc. Không đo hiệu năng CNN.')
     try:
         from sklearn.manifold import TSNE
     except ImportError:
@@ -585,93 +598,30 @@ def sec_tsne(c):
     rest=n-len(picks)
     if rest: picks.extend(c.rng.choice(np.setdiff1d(c.tr,np.asarray(picks)),rest,replace=False).tolist())
     sub=np.asarray(picks,dtype=np.int64)
-    pca=(c.Z[sub]-c.mu)@c.V[:,:min(30,c.V.shape[1])]
-    log(f't-SNE trên {len(sub)} ảnh train fit ...')
-    embedding=TSNE(n_components=2,init='pca',perplexity=min(30,max(5,(len(sub)-1)//3)),
-                   learning_rate='auto',random_state=int(c.args.seed)).fit_transform(pca)
+    components=int(np.searchsorted(c.cum,c.args.tsne_variance)+1)
+    pca=(c.Z[sub]-c.mu)@c.V[:,:components]
+    log(f't-SNE trên {len(sub)} ảnh, {components} PC giữ {c.cum[components-1]:.4%} phương sai train ...')
+    estimator=TSNE(n_components=2,init='pca',perplexity=30,learning_rate='auto',
+                   max_iter=1000,n_jobs=4,random_state=int(c.args.seed))
+    embedding=estimator.fit_transform(pca)
     fig,ax=new_fig(w=10.2,h=8)
     ax.scatter(embedding[:,0],embedding[:,1],c=[CLASS_COLORS[k] for k in c.ytr[sub]],s=7,alpha=.65,lw=0)
-    for k in range(K):
-        pts=embedding[c.ytr[sub]==k]
-        if len(pts):
-            med=np.median(pts,axis=0)
-            ax.text(*med,CLASSES[k],color='white',fontsize=8.5,ha='center',va='center',weight='bold',
-                    bbox=dict(boxstyle='round,pad=.24',fc=CLASS_COLORS[k],alpha=.88,ec='none'))
-    hide_frame(ax);ax.set_title('t-SNE 2 chiều (mẫu train fit)')
-    add(fig_html(fig,f'Mẫu {fmt(len(sub))} ảnh, seed={c.args.seed}; PCA 30 chiều trước t-SNE, perplexity ≤30. Vị trí/khoảng cách các cụm trên 2D không tương đương khoảng cách phân loại của CNN.'))
-    c.m['tsne']={'status':'generated','samples':len(sub),'seed':int(c.args.seed),'input_pca_components':min(30,c.V.shape[1])}
-
-
-def confusion(y,p):
-    cm=np.zeros((K,K),np.int64)
-    np.add.at(cm,(y,p),1)
-    return cm
-
-
-def knn_predict(Ztr,ytr,Zval,k=5,chunk=256):
-    sq=(Ztr*Ztr).sum(axis=1)
-    out=np.empty(len(Zval),np.int64)
-    for st in range(0,len(Zval),chunk):
-        q=Zval[st:st+chunk]
-        d=sq[None,:]-2*q@Ztr.T
-        nn=np.argpartition(d,kth=k-1,axis=1)[:,:k]
-        votes=ytr[nn]
-        counts=np.zeros((len(q),K),np.int32)
-        for j in range(k): counts[np.arange(len(q)),votes[:,j]]+=1
-        out[st:st+len(q)]=counts.argmax(axis=1)
-    return out
-
-
-def sec_baseline(c):
-    add_section('baseline','Baseline EDA không huấn luyện CNN',
-        'Hai mốc tham khảo trên VALIDATION: nearest prototype và k-NN trên PCA của descriptor RGB 8×8. Không lấy kết quả này làm test accuracy và không thay thế thí nghiệm CNN ở LAB2.')
-    z=c.Z[c.val]; d=np.square(z[:,None,:]-c.mus[None,:,:]).sum(axis=2)
-    pred=d.argmin(axis=1);y=c.ytr[c.val]
-    acc=float((pred==y).mean())
-    cm_cent=confusion(y,pred)
-    add(stats([(f'{acc*100:.2f}%','nearest prototype accuracy',f'validation {fmt(len(y))} ảnh')]))
-    c.m['baseline']={'nearest_prototype_val_accuracy':acc,'nearest_prototype_val_n':len(y),
-                     'knn_status':'disabled','metric_scope':'validation_only'}
-    if c.args.knn_train>0 and c.args.knn_val>0:
-        ntr=min(int(c.args.knn_train),len(c.tr));nv=min(int(c.args.knn_val),len(c.val))
-        # k-NN với train subset lấy ngẫu nhiên, không fit trên validation.
-        itr=c.rng.choice(c.tr,ntr,replace=False);iv=c.rng.choice(c.val,nv,replace=False)
-        Ztr=(c.Z[itr]-c.mu)@c.V[:,:50]
-        Zv=(c.Z[iv]-c.mu)@c.V[:,:50]
-        log(f'Baseline k-NN: {ntr} train / {nv} validation ...')
-        knnp=knn_predict(Ztr,c.ytr[itr],Zv)
-        acc_knn=float((knnp==c.ytr[iv]).mean())
-        cm=confusion(c.ytr[iv],knnp)
-        add(stats([(f'{acc_knn*100:.2f}%','k-NN (k=5) + PCA50',f'{fmt(ntr)} train / {fmt(nv)} validation')]))
-        c.m['baseline'].update(knn_status='generated',knn_val_accuracy=acc_knn,
-                                knn_train_n=ntr,knn_val_n=nv,knn_k=5,knn_pca_components=50)
-        fig,axes=new_fig(1,2,w=16.2,h=6.1)
-        cmn=cm/np.maximum(cm.sum(axis=1,keepdims=True),1)*100
-        im=axes[0].imshow(cmn,cmap='magma',vmin=0,vmax=100)
-        annotate_heat(axes[0],im,cmn,0,8.5)
-        axes[0].set_title('k-NN confusion matrix — validation (%)')
-        axes[0].set_xticks(range(K),CLASSES,rotation=45,ha='right')
-        axes[0].set_yticks(range(K),CLASSES)
-        axes[0].set_xlabel('dự đoán');axes[0].set_ylabel('nhãn thật')
-        fig.colorbar(im,ax=axes[0],shrink=.75)
-        recall_cent=cm_cent.diagonal()/np.maximum(cm_cent.sum(1),1)
-        recall_knn=cm.diagonal()/np.maximum(cm.sum(1),1)
-        yy=np.arange(K)
-        axes[1].barh(yy-.2,recall_cent*100,height=.37,label='nearest prototype',color='#f2b84b')
-        axes[1].barh(yy+.2,recall_knn*100,height=.37,label='k-NN PCA',color='#7aa2ff')
-        axes[1].set_yticks(yy,CLASSES);axes[1].invert_yaxis();axes[1].set_xlim(0,106)
-        axes[1].set_xlabel('recall (%)');axes[1].set_title('Recall từng lớp (validation)')
-        axes[1].legend(loc='lower right',fontsize=8);axes[1].grid(axis='x')
-        add(fig_html(fig,'k-NN đánh giá trên mẫu validation, nên mỗi lớp có thể có support khác nhau; trục confusion chuẩn hóa theo hàng. Không dùng official test để chọn hyperparameter.'))
-    else:
-        add(note('Đã tắt k-NN; dùng <code>--knn-train 3000 --knn-val 1000</code> để chạy baseline chi phí vừa phải.'))
-    add(para('Mốc EDA chỉ là tham chiếu đơn giản. Kết quả CNN cuối cùng phải lấy từ pipeline train/validation và checkpoint, không sao chép metric từ baseline này.'))
-    INSIGHTS.append(('info',f'<b>Nearest prototype</b> trên {fmt(len(y))} ảnh validation đạt {acc*100:.2f}%; chỉ là mốc mô tả RGB, không phải kết quả CNN.'))
+    hide_frame(ax);ax.set_title(f't-SNE: RGB gốc → {components} PC ({c.cum[components-1]:.2%}) → 2D')
+    legend(fig,ncol=5,y=-.01)
+    add(fig_html(fig,f'Mẫu {fmt(len(sub))} ảnh RGB gốc train fit (không phải toàn bộ train), seed={c.args.seed}; {components} PC giữ {c.cum[components-1]:.4%} phương sai tích lũy train; perplexity=30, Euclidean, 1.000 iterations, không whitening. init="pca" chỉ khởi tạo tọa độ 2D, không cắt đầu vào xuống 30 PC. Kích thước/khoảng cách cụm 2D không phải độ khó lớp hoặc accuracy.'))
+    c.m['tsne']={'status':'generated','samples':len(sub),'seed':int(c.args.seed),'input_pca_components':components,
+        'target_cumulative_variance':c.args.tsne_variance,'retained_cumulative_variance':float(c.cum[components-1]),
+        'previous_cumulative_variance':float(c.cum[components-2]) if components>1 else 0,
+        'perplexity':30,'max_iter':1000,'kl_divergence':float(estimator.kl_divergence_),
+        'sample_indices':sub.tolist(),'class_counts':np.bincount(c.ytr[sub],minlength=K).tolist()}
+    c.args.stats.parent.mkdir(parents=True,exist_ok=True)
+    np.savez_compressed(c.args.stats.with_name('eda_projection.npz'),mean=c.mu,components=c.V[:,:components],
+        explained_variance_ratio=c.evr,tsne_indices=sub,tsne_input=pca,tsne_embedding=embedding)
 
 
 def sec_outliers(c,n=6):
     add_section('bat-thuong','Ảnh điển hình và ảnh khác biệt',
-        'Trong mỗi lớp, xếp ảnh train fit theo khoảng cách đến prototype RGB 8×8. "Xa tâm" KHÔNG đồng nghĩa sai nhãn hoặc ảnh hỏng.')
+        'Trong mỗi lớp, xếp ảnh train fit theo khoảng cách đến prototype RGB goc 32×32×3. "Xa tâm" KHÔNG đồng nghĩa sai nhãn hoặc ảnh hỏng.')
     rows=[]
     for k in range(K):
         idx=c.fitidx[k]
@@ -716,39 +666,41 @@ def sec_shift(c):
 
 def sec_aug(c):
     add_section('augmentation','Ảnh trước và sau augmentation',
-        'Xem ảnh minh họa của các phép thường dùng cho CNN. Đây là preview bằng PIL, <b>không khẳng định</b> Train.py hiện đã triển khai các transform tương ứng.')
-    cols=['Gốc','Lật ngang','Crop + padding 4','Color jitter','Xoay 12°','Gaussian blur','Erasing vùng nhỏ']
-    classes=[0,2,3,5,8]
-    fig,axes=new_fig(len(classes),len(cols),w=15,h=1.85*len(classes))
-    rng=np.random.default_rng(c.args.seed)
-    for r,k in enumerate(classes):
-        src=c.xtr[int(c.fitidx[k][min(3,len(c.fitidx[k])-1)])]
-        im=Image.fromarray(src)
-        canvas=ImageOps.expand(im,border=4,fill=(0,0,0));x0=int(rng.integers(0,9));y0=int(rng.integers(0,9))
-        crop=canvas.crop((x0,y0,x0+W,y0+H))
-        jitter=ImageEnhance.Color(ImageEnhance.Brightness(im).enhance(1.12)).enhance(1.25)
-        rot=im.rotate(12,resample=Image.Resampling.BILINEAR,fillcolor=(0,0,0))
-        er=im.copy();draw=ImageDraw.Draw(er);draw.rectangle((8,9,16,17),fill=(110,110,110))
-        out=[im,ImageOps.mirror(im),crop,jitter,rot,im.filter(ImageFilter.GaussianBlur(radius=.75)),er]
-        for j,ob in enumerate(out):
-            axes[r,j].imshow(ob);hide_frame(axes[r,j])
-            if r==0:axes[r,j].set_title(cols[j],fontsize=8.5,loc='center')
-            if j==0:axes[r,j].set_ylabel(CLASSES[k],fontsize=9,color=CLASS_COLORS[k])
-    add(fig_html(fig,'Minh họa tác động trực quan, seed cố định; thay đổi thông số có thể làm mất thông tin nhãn, đặc biệt với vật thể rất nhỏ 32×32.'))
-    add(table(['Phép biến đổi','Custom CNN 32×32','Pretrained backbone'],[
-        ['RandomCrop(32, padding=4)','Cân nhắc dùng cho train','Cân nhắc theo resize và weights'],
-        ['RandomHorizontalFlip','Thường phù hợp','Thường phù hợp'],
-        ['ColorJitter','Mức nhẹ, có xác minh bằng validation','Mức nhẹ, có xác minh bằng validation'],
-        ['RandomErasing','Cẩn trọng vì ảnh nhỏ','Dùng sau ToTensor và theo pipeline'],
-        ['RandomVerticalFlip','Không khuyến nghị mặc định','Không khuyến nghị mặc định'],
-        ['Resize / Normalize','Từ thống kê train fit nếu chọn','Theo preprocessing của pretrained weights API']
-    ],sortable=False))
-    add(note('Với pretrained ResNet18 / MobileNetV3-Small, resize đầu vào không tạo thêm chi tiết ảnh 32×32. Các phép Random* chỉ áp dụng <b>train</b>; validation/test phải deterministic. Kiểm tra transforms thật trong Train.py trước khi cập nhật data.md.', 'good'))
+        'Preview từ chính data.train_transform("resnet18") đang dùng trong LAB2. Ảnh gốc giữ 32×32; cột biến thể là đầu ra 224×224 được đảo normalization để xem. Không thay cấu hình training.')
+    import torch
+    from data import AUGMENTATION, train_transform, transform_spec
+    torch.set_num_threads(4)
+    transform=train_transform('resnet18');preset=transform_spec('resnet18')
+    mean=torch.tensor(preset['mean'])[:,None,None];std=torch.tensor(preset['std'])[:,None,None]
+    def augment(i):
+        tensor=transform(Image.fromarray(c.xtr[int(i)]))
+        return (tensor*std+mean).clamp(0,1).permute(1,2,0).numpy()
+    fig,axes=new_fig(K,5,w=12,h=15)
+    before=[];after=[]
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(c.args.seed)
+        for k in range(K):
+            i=int(c.fitidx[k][0])
+            for j,ax in enumerate(axes[k]):
+                ax.imshow(c.xtr[i] if j==0 else augment(i),interpolation='nearest');hide_frame(ax)
+                if k==0:ax.set_title('Gốc 32×32' if j==0 else f'Biến thể {j}',fontsize=9)
+                if j==0:ax.set_ylabel(CLASSES[k],fontsize=9,color=CLASS_COLORS[k])
+            for i in c.fitidx[k][:20]:
+                a=augment(i);lum=a@np.array([.2126,.7152,.0722])
+                before.append(float(c.F['brightness'][i]));after.append(float(lum.mean()))
+    add(fig_html(fig,'Mười lớp, mỗi ảnh gốc có bốn biến thể từ pipeline thật: crop, flip, jitter, normalization và erasing. Erasing=0 sau normalize hiển thị thành màu mean ImageNet, không phải màu đen. Preview không chứng minh mọi biến thể giữ nhãn.'))
+    coverage={name:np.percentile(values,[5,50,95]).tolist() for name,values in [('original',before),('augmented',after)]}
+    c.m['augmentation_preview']={'source':'LAB2/data.py:train_transform','configuration':AUGMENTATION,
+        'seed':c.args.seed,'brightness_audit_samples':len(before),'brightness_quantiles_p05_p50_p95':coverage,
+        'scope':'200 fixed train-fit images; one augmented draw/image; crop/jitter/erasing jointly affect brightness'}
+    add(table(['200 ảnh train fit cố định','Brightness P05','P50','P95'],[
+        [name]+[f'{v:.4f}' for v in values] for name,values in coverage.items()],sortable=False))
+    add(note('Đây là kiểm tra đầu ra của cả pipeline trên 200 ảnh, không phải ablation riêng ColorJitter hay bằng chứng tăng accuracy. Giả thuyết và cách thử từng thành phần nằm trong bảng nhận xét đầu báo cáo.'))
 
 
 def sec_cnn_input(c):
     add_section('cnn-input','Chuẩn bị dữ liệu cho CNN và pretrained',
-        'CIFAR-10 có 3 kênh màu; mô hình tự xây dựng và ImageNet-pretrained có thể yêu cầu kích thước và normalization khác nhau. Các kiểm tra này là định hướng triển khai, không phải kết quả đã train.')
+        'ResNet18, VGG16 và DenseNet121 dùng ảnh RGB với preprocessing của weights đã khóa. EDA dùng 32×32 gốc; resize 224×224 chỉ thuộc đầu vào pretrained và preview biến đổi.')
     fig,axes=new_fig(1,4,w=13.5,h=3.3)
     ex=c.xtr[int(c.tr[0])]
     axes[0].imshow(ex);axes[0].set_title('Gốc RGB 32×32')
@@ -758,9 +710,8 @@ def sec_cnn_input(c):
     add(fig_html(fig,'CNN xử lý tensor dạng [N, 3, H, W], không phải ảnh 1 kênh hay vector Flatten ở bước đầu.'))
     mu,sd=np.asarray(c.m['normalization']['train_mean']),np.asarray(c.m['normalization']['train_std'])
     add(table(['Pipeline','Dữ liệu đầu vào','Nguyên tắc'],[
-        ['Custom CNN','[B, 3, 32, 32]','ToTensor, Normalize từ train fit; augmentation train-only'],
-        ['ResNet18 pretrained','[B, 3, H, W]','Dùng preprocessing của weights (ví dụ crop/resize 224×224), ghi lại kích thước thật'],
-        ['MobileNetV3 pretrained','[B, 3, H, W]','Tra weights.transforms() cho phiên bản đang dùng'],
+        ['ResNet18 / VGG16 / DenseNet121','[B, 3, 224, 224]','Eval: resize cạnh ngắn 256, center crop 224, ImageNet mean/std theo weights đã khóa'],
+        ['Train','Ảnh gốc → pipeline train riêng','Không resize/crop/normalize hai lần; chỉ train có biến đổi ngẫu nhiên'],
         ['Validation / Test','Chỉ biến đổi tất định','Không flip, crop ngẫu nhiên, jitter hay erasing']
     ],sortable=False))
     add(note('Cấu hình <code>Normalize</code> theo thống kê train fit có mean = ('+
@@ -768,10 +719,74 @@ def sec_cnn_input(c):
         ', '.join(f'{v:.4f}' for v in sd)+'). Nếu dùng pretrained, không tự mặc định mean/std này sẽ là tốt nhất.'))
 
 
-def build_summary():
+def build_summary(c):
+    f=c.m['feature_summary_train'];by=c.m['feature_mean_by_class'];pca=c.m['pca'];shift=c.m['distribution_comparison']
+    rows=[]
+    def row(chart,section,observed,hypothesis,proposal,validation):
+        rows.append(dict(chart=chart,section=section,observation=observed,hypothesis=hypothesis,
+                         augmentation_proposal=proposal,validation_check=validation))
+    row('Toàn vẹn / phân phối lớp','phan-phoi-lop','Train fit có 4.500 ảnh/lớp; không có trùng pixel; ba ảnh train gốc gần trắng.',
+        'Không có mất cân bằng lớp theo số lượng; ảnh sáng chưa chắc sai nhãn.',
+        'Không cần oversampling, augmentation riêng lớp hoặc lọc ảnh chỉ để cân bằng. Giữ dữ liệu và split.',
+        'Theo dõi recall từng lớp trên validation; chỉ đổi chính sách nếu có lỗi thực đo.')
+    row('Gallery ảnh gốc','anh-mau','Ảnh thật 32×32 có vật thể, nền và hướng chụp khác nhau; không có bounding box để kiểm tra crop giữ vật thể.',
+        'Crop/flip có thể tăng đa dạng góc nhìn; crop quá mạnh có thể mất vật thể nhỏ.',
+        'So crop hiện tại với scale tối thiểu 0.85 hoặc không crop ngẫu nhiên; thử tắt/bật flip ngang. Chưa thêm lật dọc/xoay mạnh.',
+        'Duyệt ảnh sau transform đủ 10 lớp; so validation cùng ngân sách và seed.')
+    sd=c.m['normalization']['train_std']
+    row('Histogram RGB','rgb','Std pixel RGB train fit: '+', '.join(f'{v:.3f}' for v in sd)+'; histogram tính đủ mọi pixel gốc.',
+        'Cường độ đã biến thiên; không có bằng chứng mọi ảnh cần được làm sáng hoặc cân bằng histogram toàn cục.',
+        'Giữ normalization theo weights; chưa thêm equalization hoặc hiệu chỉnh màu cố định.',
+        'Chỉ thử sửa màu khi có lỗi validation theo nhóm điều kiện hoặc dữ liệu triển khai thực đo.')
+    row('Brightness','dac-trung-anh',f'P05/P50/P95 train fit = {f["brightness"]["p05"]:.3f}/{f["brightness"]["median"]:.3f}/{f["brightness"]["p95"]:.3f}.',
+        'Có cả ảnh sáng và tối. Jitter có thể giúp chống phụ thuộc chiếu sáng, nhưng tăng mạnh chưa chắc cần thiết.',
+        'Thử brightness 0 / 0.15 / mức hiện tại 0.30; không tự tăng quá 0.30 chỉ vì nhìn một histogram.',
+        'So accuracy/macro-F1 validation và recall theo các bin độ sáng chốt từ train; chỉ tăng nếu tăng độ bền mà không giảm clean validation.')
+    row('Contrast','dac-trung-anh',f'P05/P50/P95 train fit = {f["contrast"]["p05"]:.3f}/{f["contrast"]["median"]:.3f}/{f["contrast"]["p95"]:.3f}.',
+        'Tương phản đã có dải biến thiên; biến đổi quá mạnh có thể xóa chi tiết vật thể nhỏ.',
+        'So contrast 0 / 0.15 / mức hiện tại 0.30; không thêm tăng tương phản cố định cho mọi ảnh.',
+        'So validation trong cùng bin contrast và xem các ảnh mất chi tiết sau jitter.')
+    high=int(np.argmax(by['saturation']));low=int(np.argmin(by['saturation']))
+    row('Saturation / colorfulness','dac-trung-anh',f'Mean saturation: {CLASSES[high]}={by["saturation"][high]:.3f}, {CLASSES[low]}={by["saturation"][low]:.3f}.',
+        'Màu thay đổi theo lớp; jitter màu quá mạnh có thể phá tín hiệu, hoặc giúp giảm phụ thuộc nền màu.',
+        'Giữ RGB; thử tắt/bật saturation/hue so mức hiện tại, chưa tăng thêm hoặc chuyển grayscale mặc định.',
+        'So recall từng lớp validation, xem lỗi nhóm có màu đặc trưng; không chỉ nhìn accuracy chung.')
+    high=int(np.argmax(by['edge']));low=int(np.argmin(by['edge']))
+    row('Edge / tương quan đặc trưng','dac-trung-anh',f'Mean edge: {CLASSES[high]}={by["edge"][high]:.3f}, {CLASSES[low]}={by["edge"][low]:.3f}; đo ở ảnh gốc 32×32.',
+        'Cạnh/texture là tín hiệu có thể bị mất do blur và crop; tương quan không chứng minh lợi ích augmentation.',
+        'Chưa thêm blur mạnh hoặc downsample. Thử bỏ erasing so mức hiện tại trước khi tăng che khuất.',
+        'Duyệt ảnh đủ chi tiết và so recall validation; không so edge 32×32 với edge ảnh resize 224 như cùng thang đo.')
+    nearest=c.m['closest_prototypes'][0]
+    row('Prototype / std / bố cục','anh-trung-binh',f'Prototype đủ 3.072 giá trị; cặp gần nhất {nearest["a"]}–{nearest["b"]}, Euclidean={nearest["distance"]:.3f}.',
+        'Bố cục/màu trung bình có thể gần nhau dù vật thể khác; crop/erasing có thể mất vùng phân biệt.',
+        'Thử crop nhẹ hơn hoặc bỏ erasing từng yếu tố; không tự gộp lớp hay sửa nhãn theo prototype.',
+        'Kiểm tra confusion matrix validation có thật của cặp lớp đó trước khi ưu tiên phép biến đổi riêng.')
+    row('PCA / tái tạo gốc','pca',f'Giữ 90%/95%/99% cần {pca["components_for_variance_pct"]["90"]}/{pca["components_for_variance_pct"]["95"]}/{pca["components_for_variance_pct"]["99"]} PC trên 3.072 chiều.',
+        'Giữ phương sai cao giúp giảm mất thông tin trước trực quan hóa; phương sai không đồng nghĩa tín hiệu phân loại.',
+        'Không đưa PCA vào pipeline CNN và không dùng số PC để quyết định tăng augmentation.',
+        'Đối chiếu ảnh tái tạo gốc; augmentation vẫn chọn bằng validation sau huấn luyện.')
+    tsne=c.m['tsne']
+    if tsne['status']=='generated':
+        row('t-SNE từ PCA phương sai cao','tsne',f'{tsne["samples"]} ảnh train fit, {tsne["input_pca_components"]} PC giữ {tsne["retained_cumulative_variance"]:.4%} phương sai.',
+            'Cụm 2D có thể phản ánh màu/nền và phụ thuộc seed/perplexity; không đo trực tiếp khả năng CNN phân lớp.',
+            'Không thêm/bỏ augmentation chỉ từ khoảng cách cụm; dùng để chọn ảnh cần xem và giả thuyết lỗi.',
+            'Đối chiếu gallery/ảnh xa prototype và confusion matrix validation; không dùng Test để chọn phép biến đổi.')
+    row('Phân bố Train / Validation / Test','train-test',f'Max KS fit/val={shift["max_ks_fit_val"]:.5f}; fit/test={shift["max_ks_fit_test"]:.5f} (Test chỉ mô tả).',
+        'Độ lệch quan sát nhỏ theo các đặc trưng này; chưa có bằng chứng cần augmentation bổ sung để sửa lệch train/val.',
+        'Không thêm phép biến đổi chỉ để khớp histogram các tập; không tuning theo Test. Augmentation vẫn có thể cần để giảm overfit.',
+        'So ablation không augmentation ngẫu nhiên với pipeline hiện tại trên cùng validation và lịch train.')
+    coverage=c.m['augmentation_preview']['brightness_quantiles_p05_p50_p95']
+    row('Preview pipeline thật','augmentation','P05/P95 brightness 200 ảnh: gốc '+
+        f'{coverage["original"][0]:.3f}/{coverage["original"][2]:.3f}; sau pipeline {coverage["augmented"][0]:.3f}/{coverage["augmented"][2]:.3f}.',
+        'Crop/jitter/erasing cùng tác động đến độ sáng; preview không cô lập tác dụng brightness hoặc chứng minh giữ nhãn.',
+        'Duyệt crop/erasing gây mất vật thể trước; chưa tăng toàn bộ augmentation cùng lúc.',
+        'Ablation từng thành phần, cùng seed/split/ngân sách; cấu hình được chọn phải ghi ở trainning.md trước run mới.')
+    c.m['augmentation_hypotheses']=rows
     section={'id':'tom-tat','title':'Phát hiện và lưu ý chính',
-             'lead':'Các chỉ số dưới đây đều xuất phát từ dữ liệu vừa phân tích. Không chứa kết quả train CNN.',
-             'body':['<ul class="insights">'+''.join(f'<li class="ins {k}">{v}</li>' for k,v in INSIGHTS)+'</ul>']}
+             'lead':'Bảng nối biểu đồ với quan sát, giả thuyết và phép thử augmentation. Đây là đề xuất kiểm chứng, không phải kết quả ablation; cấu hình training hiện tại được giữ nguyên.',
+             'body':[table(['Biểu đồ','Quan sát thực đo','Giả thuyết','Đề xuất augmentation','Cách kiểm chứng'],[
+                 ['<a href="#'+r['section']+'">'+esc(r['chart'])+'</a>']+[esc(r[k]) for k in
+                  ['observation','hypothesis','augmentation_proposal','validation_check']] for r in rows],sortable=False)]}
     SECTIONS.insert(1,section)
 
 # Reuse hệ thống layout/navigation/gallery/lightbox/tables của EDA LAB1.
@@ -822,6 +837,9 @@ p{max-width:78ch}
 .tbl-wrap{overflow-x:auto;margin:18px 0 26px;border:1px solid var(--line);border-radius:8px}
 table{border-collapse:collapse;width:100%;font-size:.92rem}
 th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+#tom-tat table{table-layout:fixed;min-width:1000px;width:100%}
+#tom-tat th,#tom-tat td{white-space:normal;overflow-wrap:anywhere;vertical-align:top}
+#tom-tat th:first-child{width:15%}
 td:first-child{white-space:normal}
 tr:last-child td{border-bottom:0}
 thead th{background:var(--panel2);font-weight:600;position:sticky;top:0}
@@ -959,42 +977,54 @@ def build_json(c,elapsed,created_at):
             'seed_visualization':int(c.args.seed),'split_file':str(c.args.split_file.relative_to(ROOT)) if c.args.split_file.is_relative_to(ROOT) else str(c.args.split_file),
             'report_file':str(c.args.out.relative_to(ROOT)) if c.args.out.is_relative_to(ROOT) else str(c.args.out),
             'metrics':c.m,
-            'notes':['RGB mean/std fit only on train_indices','PCA on pooled 8x8x3 descriptors, not raw 3072 dimensions',
-                     'k-NN / nearest prototype evaluated on validation only','official test descriptive statistics are NOT for model selection']}
+            'figures':FIGURES,
+            'provenance':{'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                'split_file_sha256':hashlib.sha256(c.args.split_file.read_bytes()).hexdigest(),
+                'train_rgb_sha256':hashlib.sha256(c.xtr.tobytes()).hexdigest(),
+                'test_rgb_sha256':hashlib.sha256(c.xte.tobytes()).hexdigest()},
+            'notes':['All image analysis uses original 32x32x3 RGB; no pooling',
+                     'PCA centered on ALL 45000 train-fit images; 3072 dimensions, no whitening',
+                     't-SNE uses the minimal PC count meeting cumulative variance target; visualization sample only',
+                     'No classifier baseline; official test descriptions are NOT for model selection',
+                     'Augmentation rows are hypotheses; existing training configuration is unchanged'],
+            'method_sources':{'PCA':'https://scikit-learn.org/1.6/modules/generated/sklearn.decomposition.PCA.html',
+                'TSNE':'https://scikit-learn.org/1.6/modules/generated/sklearn.manifold.TSNE.html'}}
 
 
+@threadpool_limits.wrap(limits=4)
 def main(argv=None):
     ap=argparse.ArgumentParser(description='EDA CIFAR-10 RGB -> HTML tự chứa + JSON + split LAB2')
-    ap.add_argument('--data-dir',type=Path,default=Path('data'))
+    ap.add_argument('--data-dir',type=Path,default=Path('data/prepared'))
     ap.add_argument('--out',type=Path,default=Path('reports/eda_report.html'))
     ap.add_argument('--stats',type=Path,default=Path('reports/eda_stats.json'))
     ap.add_argument('--split-file',type=Path,default=Path('data/splits.npz'))
     ap.add_argument('--split-seed',type=int,default=42)
     ap.add_argument('--seed',type=int,default=42)
-    ap.add_argument('--tsne-samples',type=int,default=1500,help='0 để tắt t-SNE')
-    ap.add_argument('--knn-train',type=int,default=3000,help='0 để tắt k-NN')
-    ap.add_argument('--knn-val',type=int,default=1200,help='0 để tắt k-NN')
+    ap.add_argument('--tsne-samples',type=int,default=5000,help='Mẫu train fit dùng vẽ t-SNE; 0 để tắt')
+    ap.add_argument('--tsne-variance',type=float,default=.99,help='Ngưỡng phương sai tích lũy để chọn PC trước t-SNE')
     args=ap.parse_args(argv)
     for name in ('data_dir','out','stats','split_file'):
         setattr(args,name,resolve_path(getattr(args,name)))
     if args.stats==args.out:
         ap.error('--stats và --out phải là hai file khác nhau')
-    if args.tsne_samples<0 or args.knn_train<0 or args.knn_val<0:
+    if args.tsne_samples<0:
         ap.error('Số mẫu không thể âm')
+    if not .90<=args.tsne_variance<1:
+        ap.error('--tsne-variance phải từ 0.90 tới nhỏ hơn 1')
     # Reset state để có thể gọi main() hơn một lần khi test.
     global _T0
-    _T0=time.perf_counter();SECTIONS.clear();INSIGHTS.clear()
+    _T0=time.perf_counter();SECTIONS.clear();INSIGHTS.clear();FIGURES.clear()
     c=prepare(args)
     for title,fn in [('Tổng quan',sec_overview),('Phân phối',sec_classes),('Gallery',sec_gallery),
                     ('RGB',sec_rgb),('Đặc trưng',sec_features),('Prototype',sec_means),
                     ('Tương đồng',sec_similarity)]:
         log(title);fn(c)
-    log('PCA (192 chiều)');compute_pca(c);sec_pca(c)
+    log('PCA trên đủ 3.072 giá trị RGB của toàn bộ train fit');compute_pca(c);sec_pca(c)
     sec_tsne(c)
-    for title,fn in [('Baseline trên validation',sec_baseline),('Ảnh khác biệt',sec_outliers),
+    for title,fn in [('Ảnh khác biệt',sec_outliers),
                      ('Train/val/test',sec_shift),('Augmentation',sec_aug),('CNN inputs',sec_cnn_input)]:
         log(title);fn(c)
-    build_summary()
+    build_summary(c)
     created_at=datetime.now()
     elapsed=time.perf_counter()-_T0
     doc=render_html(c,elapsed,created_at)
@@ -1009,6 +1039,8 @@ def main(argv=None):
 
 
 if __name__=='__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
     try: main()
     except (ValueError,RuntimeError,MemoryError) as e:
         print(f'[ERROR] {e}',file=sys.stderr)

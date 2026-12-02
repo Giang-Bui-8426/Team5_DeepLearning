@@ -14,10 +14,19 @@ from model import WEIGHTS
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data" / "prepared"
 CLASSES = ["airplane", "automobile", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"]
-AUGMENTATION = dict(crop_size=224, crop_scale=[0.70, 1.0], crop_ratio=[0.90, 1.10],
-                    flip_p=0.5, jitter_p=0.8, brightness=0.3, contrast=0.3, saturation=0.2, hue=0.05,
-                    erase_p=0.25, erase_scale=[0.02, 0.12], erase_ratio=[0.5, 2.0], erase_value=0,
-                    order=["random_resized_crop", "horizontal_flip", "color_jitter", "to_tensor", "normalize", "erasing"])
+AUGMENTATION = dict(
+    crop_size=224,
+    crop_scale=[0.70, 1.00],
+    crop_ratio=[0.90, 1.10],
+    flip_p=0.5,
+    saturation_p=0.2,  # Probability of applying saturation.
+    saturation=0.2,    # Sample the saturation factor from [0.8, 1.2].
+    erase_p=0.25,
+    erase_scale=[0.02, 0.12],
+    erase_ratio=[0.5, 2.0],
+    erase_value=0,
+    order=["random_resized_crop", "horizontal_flip", "saturation", "to_tensor", "normalize", "erasing"],
+)
 
 
 def transform_spec(architecture):
@@ -32,7 +41,7 @@ def train_transform(architecture):
         T.RandomResizedCrop(a['crop_size'], scale=a['crop_scale'], ratio=a['crop_ratio'],
                             interpolation=p.interpolation, antialias=p.antialias),
         T.RandomHorizontalFlip(a['flip_p']),
-        T.RandomApply([T.ColorJitter(a['brightness'], a['contrast'], a['saturation'], a['hue'])], p=a['jitter_p']),
+        T.RandomApply([T.ColorJitter(saturation=a['saturation'])], p=a['saturation_p']),
         T.ToTensor(), T.Normalize(p.mean, p.std),
         T.RandomErasing(a['erase_p'], a['erase_scale'], a['erase_ratio'], a['erase_value'])])
 

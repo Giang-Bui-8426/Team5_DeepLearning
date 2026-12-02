@@ -1,0 +1,680 @@
+{
+  "splits": {
+    "train_fit": {
+      "samples": 40000,
+      "labels": [
+        20000,
+        20000
+      ],
+      "lengths": {
+        "raw_chars": {
+          "min": 32.0,
+          "q1": 700.0,
+          "median": 970.0,
+          "q3": 1587.0,
+          "max": 13704.0,
+          "mean": 1311.38085,
+          "n": 40000
+        },
+        "words": {
+          "min": 4.0,
+          "q1": 125.0,
+          "median": 171.0,
+          "q3": 277.0,
+          "max": 2459.0,
+          "mean": 229.172675,
+          "n": 40000
+        },
+        "raw_tokens": {
+          "min": 10.0,
+          "q1": 167.0,
+          "median": 231.0,
+          "q3": 377.0,
+          "max": 3157.0,
+          "mean": 310.76925,
+          "n": 40000
+        },
+        "tokens": {
+          "min": 10.0,
+          "q1": 160.0,
+          "median": 220.0,
+          "q3": 356.0,
+          "max": 3047.0,
+          "mean": 294.5962,
+          "n": 40000
+        }
+      },
+      "br_reviews": 23326,
+      "entity_reviews": 6,
+      "changed_by_cleanup": 23466,
+      "total_unknown_tokens": 0,
+      "unknown_token_rate": 0.0,
+      "mean_tokens_removed_by_cleanup": 16.17305
+    },
+    "validation": {
+      "samples": 5000,
+      "labels": [
+        2500,
+        2500
+      ],
+      "lengths": {
+        "raw_chars": {
+          "min": 105.0,
+          "q1": 693.0,
+          "median": 962.0,
+          "q3": 1566.5,
+          "max": 7268.0,
+          "mean": 1279.4324,
+          "n": 5000
+        },
+        "words": {
+          "min": 19.0,
+          "q1": 125.0,
+          "median": 171.0,
+          "q3": 273.0,
+          "max": 1269.0,
+          "mean": 223.9198,
+          "n": 5000
+        },
+        "raw_tokens": {
+          "min": 25.0,
+          "q1": 166.0,
+          "median": 230.0,
+          "q3": 372.0,
+          "max": 1840.0,
+          "mean": 303.4646,
+          "n": 5000
+        },
+        "tokens": {
+          "min": 25.0,
+          "q1": 160.0,
+          "median": 219.0,
+          "q3": 352.0,
+          "max": 1672.0,
+          "mean": 287.7326,
+          "n": 5000
+        }
+      },
+      "br_reviews": 2920,
+      "entity_reviews": 2,
+      "changed_by_cleanup": 2941,
+      "total_unknown_tokens": 2,
+      "unknown_token_rate": 1.3999102657519654e-06,
+      "mean_tokens_removed_by_cleanup": 15.732
+    },
+    "test": {
+      "samples": 5000,
+      "labels": [
+        2500,
+        2500
+      ],
+      "lengths": {
+        "raw_chars": {
+          "min": 41.0,
+          "q1": 697.0,
+          "median": 979.0,
+          "q3": 1641.0,
+          "max": 7761.0,
+          "mean": 1323.831,
+          "n": 5000
+        },
+        "words": {
+          "min": 9.0,
+          "q1": 125.0,
+          "median": 173.0,
+          "q3": 287.0,
+          "max": 1368.0,
+          "mean": 231.3864,
+          "n": 5000
+        },
+        "raw_tokens": {
+          "min": 14.0,
+          "q1": 166.0,
+          "median": 233.0,
+          "q3": 389.0,
+          "max": 1850.0,
+          "mean": 313.593,
+          "n": 5000
+        },
+        "tokens": {
+          "min": 14.0,
+          "q1": 159.0,
+          "median": 222.0,
+          "q3": 367.25,
+          "max": 1786.0,
+          "mean": 297.1152,
+          "n": 5000
+        }
+      },
+      "br_reviews": 2954,
+      "entity_reviews": 3,
+      "changed_by_cleanup": 2972,
+      "total_unknown_tokens": 0,
+      "unknown_token_rate": 0.0,
+      "mean_tokens_removed_by_cleanup": 16.4778
+    }
+  },
+  "integrity": {
+    "raw": {
+      "unique_texts": 49582,
+      "duplicate_groups": 406,
+      "duplicate_extra_rows": 418,
+      "conflicting_label_groups": 0,
+      "cross_split_groups": {}
+    },
+    "clean_casefold": {
+      "unique_texts": 49578,
+      "duplicate_groups": 410,
+      "duplicate_extra_rows": 422,
+      "conflicting_label_groups": 0,
+      "cross_split_groups": {}
+    }
+  },
+  "cues": {
+    "train_fit": {
+      "samples": 40000,
+      "reviews_with_negation": 35078,
+      "reviews_with_negation_in_truncated_tail_256": 11544,
+      "reviews_with_contrast": 31734,
+      "reviews_with_contrast_in_truncated_tail_256": 10270
+    },
+    "validation": {
+      "samples": 5000,
+      "reviews_with_negation": 4380,
+      "reviews_with_negation_in_truncated_tail_256": 1412,
+      "reviews_with_contrast": 3974,
+      "reviews_with_contrast_in_truncated_tail_256": 1227
+    },
+    "test": {
+      "samples": 5000,
+      "reviews_with_negation": 4396,
+      "reviews_with_negation_in_truncated_tail_256": 1518,
+      "reviews_with_contrast": 3985,
+      "reviews_with_contrast_in_truncated_tail_256": 1316
+    }
+  },
+  "truncation": [
+    {
+      "split": "train_fit",
+      "label": 0,
+      "max_length": 128,
+      "samples": 20000,
+      "affected_reviews": 17765,
+      "affected_fraction": 0.88825,
+      "retained_content_token_fraction": 0.4174806258801161,
+      "median_lost_tokens_affected": 115.0
+    },
+    {
+      "split": "train_fit",
+      "label": 0,
+      "max_length": 256,
+      "samples": 20000,
+      "affected_reviews": 8199,
+      "affected_fraction": 0.40995,
+      "retained_content_token_fraction": 0.6944579718767253,
+      "median_lost_tokens_affected": 141.0
+    },
+    {
+      "split": "train_fit",
+      "label": 0,
+      "max_length": 512,
+      "samples": 20000,
+      "affected_reviews": 2453,
+      "affected_fraction": 0.12265,
+      "retained_content_token_fraction": 0.8986121711248933,
+      "median_lost_tokens_affected": 172.0
+    },
+    {
+      "split": "train_fit",
+      "label": 1,
+      "max_length": 128,
+      "samples": 20000,
+      "affected_reviews": 17305,
+      "affected_fraction": 0.86525,
+      "retained_content_token_fraction": 0.41109463749814673,
+      "median_lost_tokens_affected": 115.0
+    },
+    {
+      "split": "train_fit",
+      "label": 1,
+      "max_length": 256,
+      "samples": 20000,
+      "affected_reviews": 8048,
+      "affected_fraction": 0.4024,
+      "retained_content_token_fraction": 0.6766437115390842,
+      "median_lost_tokens_affected": 152.5
+    },
+    {
+      "split": "train_fit",
+      "label": 1,
+      "max_length": 512,
+      "samples": 20000,
+      "affected_reviews": 2703,
+      "affected_fraction": 0.13515,
+      "retained_content_token_fraction": 0.8843928990775345,
+      "median_lost_tokens_affected": 180.0
+    },
+    {
+      "split": "validation",
+      "label": 0,
+      "max_length": 128,
+      "samples": 2500,
+      "affected_reviews": 2226,
+      "affected_fraction": 0.8904,
+      "retained_content_token_fraction": 0.4282895716135338,
+      "median_lost_tokens_affected": 110.0
+    },
+    {
+      "split": "validation",
+      "label": 0,
+      "max_length": 256,
+      "samples": 2500,
+      "affected_reviews": 998,
+      "affected_fraction": 0.3992,
+      "retained_content_token_fraction": 0.7104452377007052,
+      "median_lost_tokens_affected": 145.0
+    },
+    {
+      "split": "validation",
+      "label": 0,
+      "max_length": 512,
+      "samples": 2500,
+      "affected_reviews": 285,
+      "affected_fraction": 0.114,
+      "retained_content_token_fraction": 0.9163378335491228,
+      "median_lost_tokens_affected": 140.0
+    },
+    {
+      "split": "validation",
+      "label": 1,
+      "max_length": 128,
+      "samples": 2500,
+      "affected_reviews": 2148,
+      "affected_fraction": 0.8592,
+      "retained_content_token_fraction": 0.4201694510773164,
+      "median_lost_tokens_affected": 115.5
+    },
+    {
+      "split": "validation",
+      "label": 1,
+      "max_length": 256,
+      "samples": 2500,
+      "affected_reviews": 994,
+      "affected_fraction": 0.3976,
+      "retained_content_token_fraction": 0.6910315972808558,
+      "median_lost_tokens_affected": 138.0
+    },
+    {
+      "split": "validation",
+      "label": 1,
+      "max_length": 512,
+      "samples": 2500,
+      "affected_reviews": 298,
+      "affected_fraction": 0.1192,
+      "retained_content_token_fraction": 0.8908853407094282,
+      "median_lost_tokens_affected": 185.0
+    },
+    {
+      "split": "test",
+      "label": 0,
+      "max_length": 128,
+      "samples": 2500,
+      "affected_reviews": 2216,
+      "affected_fraction": 0.8864,
+      "retained_content_token_fraction": 0.4153837736545866,
+      "median_lost_tokens_affected": 119.0
+    },
+    {
+      "split": "test",
+      "label": 0,
+      "max_length": 256,
+      "samples": 2500,
+      "affected_reviews": 1039,
+      "affected_fraction": 0.4156,
+      "retained_content_token_fraction": 0.6913985186603656,
+      "median_lost_tokens_affected": 148.0
+    },
+    {
+      "split": "test",
+      "label": 0,
+      "max_length": 512,
+      "samples": 2500,
+      "affected_reviews": 320,
+      "affected_fraction": 0.128,
+      "retained_content_token_fraction": 0.9010443239250713,
+      "median_lost_tokens_affected": 165.5
+    },
+    {
+      "split": "test",
+      "label": 1,
+      "max_length": 128,
+      "samples": 2500,
+      "affected_reviews": 2172,
+      "affected_fraction": 0.8688,
+      "retained_content_token_fraction": 0.4049371306991045,
+      "median_lost_tokens_affected": 119.0
+    },
+    {
+      "split": "test",
+      "label": 1,
+      "max_length": 256,
+      "samples": 2500,
+      "affected_reviews": 1035,
+      "affected_fraction": 0.414,
+      "retained_content_token_fraction": 0.6692917616433461,
+      "median_lost_tokens_affected": 164.0
+    },
+    {
+      "split": "test",
+      "label": 1,
+      "max_length": 512,
+      "samples": 2500,
+      "affected_reviews": 346,
+      "affected_fraction": 0.1384,
+      "retained_content_token_fraction": 0.8867842161183428,
+      "median_lost_tokens_affected": 170.0
+    }
+  ],
+  "padding": [
+    {
+      "split": "train_fit",
+      "batch_size": 16,
+      "max_length": 256,
+      "real_token_slots": 8103297,
+      "fixed_slots": 10240000,
+      "dynamic_slots": 10239952,
+      "dynamic_multiple8_slots": 10240000,
+      "fixed_padding_fraction": 0.20866240234375,
+      "dynamic_padding_fraction": 0.20865869293137307,
+      "slot_reduction_vs_fixed": 0.0
+    },
+    {
+      "split": "train_fit",
+      "batch_size": 32,
+      "max_length": 256,
+      "real_token_slots": 8103297,
+      "fixed_slots": 10240000,
+      "dynamic_slots": 10240000,
+      "dynamic_multiple8_slots": 10240000,
+      "fixed_padding_fraction": 0.20866240234375,
+      "dynamic_padding_fraction": 0.20866240234375,
+      "slot_reduction_vs_fixed": 0.0
+    },
+    {
+      "split": "validation",
+      "batch_size": 16,
+      "max_length": 256,
+      "real_token_slots": 1011076,
+      "fixed_slots": 1280000,
+      "dynamic_slots": 1280000,
+      "dynamic_multiple8_slots": 1280000,
+      "fixed_padding_fraction": 0.21009687499999996,
+      "dynamic_padding_fraction": 0.21009687499999996,
+      "slot_reduction_vs_fixed": 0.0
+    },
+    {
+      "split": "validation",
+      "batch_size": 32,
+      "max_length": 256,
+      "real_token_slots": 1011076,
+      "fixed_slots": 1280000,
+      "dynamic_slots": 1280000,
+      "dynamic_multiple8_slots": 1280000,
+      "fixed_padding_fraction": 0.21009687499999996,
+      "dynamic_padding_fraction": 0.21009687499999996,
+      "slot_reduction_vs_fixed": 0.0
+    },
+    {
+      "split": "test",
+      "batch_size": 16,
+      "max_length": 256,
+      "real_token_slots": 1013753,
+      "fixed_slots": 1280000,
+      "dynamic_slots": 1280000,
+      "dynamic_multiple8_slots": 1280000,
+      "fixed_padding_fraction": 0.20800546875000003,
+      "dynamic_padding_fraction": 0.20800546875000003,
+      "slot_reduction_vs_fixed": 0.0
+    },
+    {
+      "split": "test",
+      "batch_size": 32,
+      "max_length": 256,
+      "real_token_slots": 1013753,
+      "fixed_slots": 1280000,
+      "dynamic_slots": 1280000,
+      "dynamic_multiple8_slots": 1280000,
+      "fixed_padding_fraction": 0.20800546875000003,
+      "dynamic_padding_fraction": 0.20800546875000003,
+      "slot_reduction_vs_fixed": 0.0
+    }
+  ],
+  "empty_clean_reviews": 0,
+  "lexical": [
+    {
+      "term": "waste of",
+      "negative_document_frequency": 958,
+      "positive_document_frequency": 44,
+      "positive_log_odds": -3.1167619548548817
+    },
+    {
+      "term": "waste",
+      "negative_document_frequency": 1842,
+      "positive_document_frequency": 147,
+      "positive_log_odds": -2.6142919916492726
+    },
+    {
+      "term": "the worst",
+      "negative_document_frequency": 2635,
+      "positive_document_frequency": 239,
+      "positive_log_odds": -2.5275249004823426
+    },
+    {
+      "term": "unfunny",
+      "negative_document_frequency": 336,
+      "positive_document_frequency": 28,
+      "positive_log_odds": -2.4842354095072574
+    },
+    {
+      "term": "a waste",
+      "negative_document_frequency": 480,
+      "positive_document_frequency": 41,
+      "positive_log_odds": -2.471373826232061
+    },
+    {
+      "term": "bad acting",
+      "negative_document_frequency": 461,
+      "positive_document_frequency": 41,
+      "positive_log_odds": -2.4300557894247046
+    },
+    {
+      "term": "even worse",
+      "negative_document_frequency": 362,
+      "positive_document_frequency": 32,
+      "positive_log_odds": -2.4284484916324574
+    },
+    {
+      "term": "worst",
+      "negative_document_frequency": 3196,
+      "positive_document_frequency": 330,
+      "positive_log_odds": -2.4266784247286264
+    },
+    {
+      "term": "not worth",
+      "negative_document_frequency": 328,
+      "positive_document_frequency": 31,
+      "positive_log_odds": -2.359533680224021
+    },
+    {
+      "term": "not funny",
+      "negative_document_frequency": 315,
+      "positive_document_frequency": 30,
+      "positive_log_odds": -2.350805858914601
+    },
+    {
+      "term": "awful",
+      "negative_document_frequency": 2071,
+      "positive_document_frequency": 219,
+      "positive_log_odds": -2.342975785493458
+    },
+    {
+      "term": "how bad",
+      "negative_document_frequency": 388,
+      "positive_document_frequency": 38,
+      "positive_log_odds": -2.3293233239959434
+    },
+    {
+      "term": "captures",
+      "negative_document_frequency": 39,
+      "positive_document_frequency": 264,
+      "positive_log_odds": 1.9128762844311415
+    },
+    {
+      "term": "beautifully",
+      "negative_document_frequency": 88,
+      "positive_document_frequency": 589,
+      "positive_log_odds": 1.921754169252011
+    },
+    {
+      "term": "is wonderful",
+      "negative_document_frequency": 28,
+      "positive_document_frequency": 193,
+      "positive_log_odds": 1.9236690987120317
+    },
+    {
+      "term": "wonderfully",
+      "negative_document_frequency": 55,
+      "positive_document_frequency": 391,
+      "positive_log_odds": 1.9705919059733148
+    },
+    {
+      "term": "is perfect",
+      "negative_document_frequency": 35,
+      "positive_document_frequency": 253,
+      "positive_log_odds": 1.9768100095217207
+    },
+    {
+      "term": "delightful",
+      "negative_document_frequency": 43,
+      "positive_document_frequency": 311,
+      "positive_log_odds": 1.9821579139428875
+    },
+    {
+      "term": "must see",
+      "negative_document_frequency": 85,
+      "positive_document_frequency": 611,
+      "positive_log_odds": 1.9941652197722393
+    },
+    {
+      "term": "perfection",
+      "negative_document_frequency": 26,
+      "positive_document_frequency": 209,
+      "positive_log_odds": 2.076782913821348
+    },
+    {
+      "term": "highly recommend",
+      "negative_document_frequency": 41,
+      "positive_document_frequency": 371,
+      "positive_log_odds": 2.2085271206440718
+    },
+    {
+      "term": "is amazing",
+      "negative_document_frequency": 26,
+      "positive_document_frequency": 244,
+      "positive_log_odds": 2.233044484847616
+    },
+    {
+      "term": "a must",
+      "negative_document_frequency": 70,
+      "positive_document_frequency": 642,
+      "positive_log_odds": 2.2388737291605785
+    },
+    {
+      "term": "well worth",
+      "negative_document_frequency": 28,
+      "positive_document_frequency": 349,
+      "positive_log_odds": 2.5228021304936217
+    }
+  ],
+  "created_utc": "2026-11-18T01:33:15.256938+00:00",
+  "figures": [
+    {
+      "file": "eda_01_labels.png",
+      "caption": "Số review và nhãn theo split; cân bằng theo số lượng không chứng minh không có trùng văn bản."
+    },
+    {
+      "file": "eda_02_lengths.png",
+      "caption": "Boxplot Q1, trung vị, Q3; whisker 1.5 IQR, ẩn dấu ngoại lai để đọc được phần trung tâm. Không loại review; min/max có trong JSON."
+    },
+    {
+      "file": "eda_03_token_coverage.png",
+      "caption": "Độ dài tokenize đầy đủ, chưa truncation/padding; ba vạch 128/256/512 giúp xem giới hạn nội dung thật sự, không suy số token từ số từ."
+    },
+    {
+      "file": "eda_04_truncation.png",
+      "caption": "Phân biệt tỷ lệ review bị cắt với tỷ lệ token còn giữ. Mất token không đồng nghĩa mất nhãn; không dùng số liệu Test để chọn max_length."
+    },
+    {
+      "file": "eda_05_padding_cleanup.png",
+      "caption": "Padding mô phỏng theo thứ tự dòng CSV trong từng tập, Train shuffle seed 42, cap 256; không đo tốc độ hay VRAM. Làm sạch chỉ đổi br, HTML entity và whitespace, không xóa phủ định/dấu câu."
+    },
+    {
+      "file": "eda_06_negation_tail.png",
+      "caption": "Regex nhận diện no/not/never/neither/nor/cannot và dạng n’t; contrast gồm but/however/although/though/yet. Chỉ là cue từ vựng, không phải phân tích ngữ nghĩa hay chứng minh suffix chứa nhãn đúng."
+    },
+    {
+      "file": "eda_07_lexical_cues.png",
+      "caption": "Document frequency unigram/bigram chỉ trên Train fit; xét term tổng DF ≥100 và mỗi lớp ≥25. Không dùng từ top làm quy tắc gán nhãn; log-odds không phải trọng số Transformer."
+    }
+  ],
+  "method": {
+    "dataset": "User-provided IMDB_Film_Dataset.csv",
+    "source": {
+      "path": "D:\\Team\\Deep\\LAB3\\data\\IMDB_Film_Dataset.csv",
+      "bytes": 66212309,
+      "sha256": "dfc447764f82be365fa9c2beef4e8df89d3919e3da95f5088004797d79695aa2",
+      "columns": [
+        "review",
+        "sentiment"
+      ]
+    },
+    "raw_source_verified": true,
+    "tokenizer": "distilbert-base-uncased",
+    "token_measurement_source": {
+      "mode": "exact_text_sha256_cache",
+      "path": "D:\\Team\\Deep\\LAB3\\archives\\eda_hub_superseded_20261117\\eda_records.csv",
+      "sha256": "4bfe4e16890a5703c1ccc85886324d66161c723a7bbb07ab68490f98439ca28b",
+      "tokenizer_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+      "normalizer": {
+        "type": "BertNormalizer",
+        "clean_text": true,
+        "handle_chinese_chars": true,
+        "strip_accents": null,
+        "lowercase": true
+      },
+      "scope": "Only token counts/tail cue measurements reused; CSV labels, split and all aggregates recomputed",
+      "matched_csv_rows": 50000,
+      "unmatched_csv_rows": 0
+    },
+    "special_tokens_included": 2,
+    "wordpiece_lengths_untruncated": true,
+    "cleaning": "html.unescape once, replace <br> with spaces, collapse whitespace; no stopword/punctuation/negation removal",
+    "split": "greedy stratified clean+casefold groups on uploaded CSV; seed 42; no official split metadata",
+    "split_sizes": [
+      40000,
+      5000,
+      5000
+    ],
+    "official_test_split": false,
+    "split_sha256": "1582a927432f95ad82c9dd49062ee0febd58c6a47763e6496c16c2a4d6d411c8",
+    "script_sha256": "09ba404b9a6bbc03327b4f2f3f7196ef5a5717c173bbd2fe8a86cc5139613732",
+    "versions": {
+      "numpy": "2.1.3",
+      "matplotlib": "3.10.0",
+      "tokenizers": "0.22.1"
+    },
+    "models_trained": false,
+    "test_inference_run": false,
+    "elapsed_seconds": 52.06053249997785
+  }
+}

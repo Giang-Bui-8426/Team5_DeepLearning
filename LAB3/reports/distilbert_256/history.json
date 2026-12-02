@@ -1,0 +1,370 @@
+{
+  "run_id": "distilbert_256",
+  "status": "completed",
+  "config": {
+    "family": "distilbert",
+    "max_length": 256,
+    "padding": "max_length",
+    "seed": 42,
+    "batch_size": 16,
+    "eval_batch_size": 32,
+    "gradient_accumulation": 1,
+    "epochs": 3,
+    "learning_rate": 2e-05,
+    "warmup_steps": 500,
+    "weight_decay": 0.01,
+    "is_smoke": false,
+    "pretrained": {
+      "model_id": "distilbert/distilbert-base-uncased",
+      "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+      "path": "hub\\models--distilbert--distilbert-base-uncased\\snapshots\\12040accade4e8a0f71eabdb258fecc2e7e948be",
+      "hashes": {
+        "hub\\models--distilbert--distilbert-base-uncased\\snapshots\\12040accade4e8a0f71eabdb258fecc2e7e948be\\config.json": "69c94b0222d5d1f4b0ad027ca7416cdafb98378cbbb8305d0bf47c9365c60c83",
+        "hub\\models--distilbert--distilbert-base-uncased\\snapshots\\12040accade4e8a0f71eabdb258fecc2e7e948be\\model.safetensors": "5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063",
+        "hub\\models--distilbert--distilbert-base-uncased\\snapshots\\12040accade4e8a0f71eabdb258fecc2e7e948be\\tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+        "hub\\models--distilbert--distilbert-base-uncased\\snapshots\\12040accade4e8a0f71eabdb258fecc2e7e948be\\tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+        "hub\\models--distilbert--distilbert-base-uncased\\snapshots\\12040accade4e8a0f71eabdb258fecc2e7e948be\\vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      }
+    }
+  },
+  "data": {
+    "csv_sha256": "dfc447764f82be365fa9c2beef4e8df89d3919e3da95f5088004797d79695aa2",
+    "split_sha256": "1582a927432f95ad82c9dd49062ee0febd58c6a47763e6496c16c2a4d6d411c8"
+  },
+  "versions": {
+    "torch": "2.7.1+cu118",
+    "fastai": "2.8.7",
+    "fastcore": "1.8.16",
+    "transformers": "4.57.1",
+    "accelerate": "1.11.0",
+    "spacy": "3.8.7",
+    "numpy": "2.1.3",
+    "tokenizers": "0.22.1"
+  },
+  "started": 1795004523.9954453,
+  "epochs": [
+    {
+      "run_id": "distilbert_256",
+      "stage": "sentiment",
+      "task": "sentiment",
+      "epoch": 1,
+      "stage_epoch": 1,
+      "train": {
+        "samples": 40000,
+        "loss": 0.29606991527080534,
+        "accuracy": 0.871325,
+        "precision_macro": 0.8713467321391316,
+        "recall_macro": 0.871325,
+        "f1_macro": 0.8713231173767841,
+        "per_class": {
+          "negative": {
+            "precision": 0.874187534639996,
+            "recall": 0.8675,
+            "f1-score": 0.8708309283007504,
+            "support": 20000
+          },
+          "positive": {
+            "precision": 0.8685059296382672,
+            "recall": 0.87515,
+            "f1-score": 0.871815306452818,
+            "support": 20000
+          }
+        },
+        "confusion_matrix": [
+          [
+            17350,
+            2650
+          ],
+          [
+            2497,
+            17503
+          ]
+        ]
+      },
+      "validation": {
+        "samples": 5000,
+        "loss": 0.21880120038986206,
+        "accuracy": 0.9122,
+        "f1_macro": 0.9121612631170346,
+        "precision_macro": 0.9129284057076683,
+        "recall_macro": 0.9122,
+        "per_class": {
+          "negative": {
+            "precision": 0.9302713987473904,
+            "recall": 0.8912,
+            "f1-score": 0.9103166496424924,
+            "support": 2500.0
+          },
+          "positive": {
+            "precision": 0.8955854126679462,
+            "recall": 0.9332,
+            "f1-score": 0.9140058765915768,
+            "support": 2500.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            2228,
+            272
+          ],
+          [
+            167,
+            2333
+          ]
+        ]
+      },
+      "seconds": 433.5754206000129,
+      "validation_seconds": 11.7022742999834,
+      "lr": [
+        1.4291428571428572e-05,
+        1.4291428571428572e-05
+      ],
+      "global_step": 2500,
+      "peak_cuda_mib": 1717.91064453125
+    },
+    {
+      "run_id": "distilbert_256",
+      "stage": "sentiment",
+      "task": "sentiment",
+      "epoch": 2,
+      "stage_epoch": 2,
+      "train": {
+        "samples": 40000,
+        "loss": 0.16779291163682938,
+        "accuracy": 0.943625,
+        "precision_macro": 0.9436283549394342,
+        "recall_macro": 0.9436249999999999,
+        "f1_macro": 0.943624893415814,
+        "per_class": {
+          "negative": {
+            "precision": 0.9448483329155176,
+            "recall": 0.94225,
+            "f1-score": 0.9435473776442608,
+            "support": 20000
+          },
+          "positive": {
+            "precision": 0.9424083769633508,
+            "recall": 0.945,
+            "f1-score": 0.9437024091873674,
+            "support": 20000
+          }
+        },
+        "confusion_matrix": [
+          [
+            18845,
+            1155
+          ],
+          [
+            1100,
+            18900
+          ]
+        ]
+      },
+      "validation": {
+        "samples": 5000,
+        "loss": 0.251560240983963,
+        "accuracy": 0.918,
+        "f1_macro": 0.9179779393465666,
+        "precision_macro": 0.9184501854475119,
+        "recall_macro": 0.9179999999999999,
+        "per_class": {
+          "negative": {
+            "precision": 0.9321753515301903,
+            "recall": 0.9016,
+            "f1-score": 0.9166327775518504,
+            "support": 2500.0
+          },
+          "positive": {
+            "precision": 0.9047250193648335,
+            "recall": 0.9344,
+            "f1-score": 0.9193231011412829,
+            "support": 2500.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            2254,
+            246
+          ],
+          [
+            164,
+            2336
+          ]
+        ]
+      },
+      "seconds": 433.4426231000107,
+      "validation_seconds": 11.708949199994095,
+      "lr": [
+        7.154285714285715e-06,
+        7.154285714285715e-06
+      ],
+      "global_step": 5000,
+      "peak_cuda_mib": 1717.91064453125
+    },
+    {
+      "run_id": "distilbert_256",
+      "stage": "sentiment",
+      "task": "sentiment",
+      "epoch": 3,
+      "stage_epoch": 3,
+      "train": {
+        "samples": 40000,
+        "loss": 0.09890897200107575,
+        "accuracy": 0.9727,
+        "precision_macro": 0.9727002316231135,
+        "recall_macro": 0.9727,
+        "f1_macro": 0.9726999966557497,
+        "per_class": {
+          "negative": {
+            "precision": 0.9730311217852496,
+            "recall": 0.97235,
+            "f1-score": 0.9726904416545792,
+            "support": 20000
+          },
+          "positive": {
+            "precision": 0.9723693414609773,
+            "recall": 0.97305,
+            "f1-score": 0.9727095516569201,
+            "support": 20000
+          }
+        },
+        "confusion_matrix": [
+          [
+            19447,
+            553
+          ],
+          [
+            539,
+            19461
+          ]
+        ]
+      },
+      "validation": {
+        "samples": 5000,
+        "loss": 0.33633318543434143,
+        "accuracy": 0.9214,
+        "f1_macro": 0.9213983367888064,
+        "precision_macro": 0.9214356703151354,
+        "recall_macro": 0.9214,
+        "per_class": {
+          "negative": {
+            "precision": 0.9253128784820347,
+            "recall": 0.9168,
+            "f1-score": 0.921036769138035,
+            "support": 2500.0
+          },
+          "positive": {
+            "precision": 0.9175584621482362,
+            "recall": 0.926,
+            "f1-score": 0.9217599044395779,
+            "support": 2500.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            2292,
+            208
+          ],
+          [
+            185,
+            2315
+          ]
+        ]
+      },
+      "seconds": 433.52112019999186,
+      "validation_seconds": 11.722351900010835,
+      "lr": [
+        1.4285714285714288e-08,
+        1.4285714285714288e-08
+      ],
+      "global_step": 7500,
+      "peak_cuda_mib": 1717.91064453125
+    }
+  ],
+  "best": {
+    "run_id": "distilbert_256",
+    "stage": "sentiment",
+    "task": "sentiment",
+    "epoch": 3,
+    "stage_epoch": 3,
+    "train": {
+      "samples": 40000,
+      "loss": 0.09890897200107575,
+      "accuracy": 0.9727,
+      "precision_macro": 0.9727002316231135,
+      "recall_macro": 0.9727,
+      "f1_macro": 0.9726999966557497,
+      "per_class": {
+        "negative": {
+          "precision": 0.9730311217852496,
+          "recall": 0.97235,
+          "f1-score": 0.9726904416545792,
+          "support": 20000
+        },
+        "positive": {
+          "precision": 0.9723693414609773,
+          "recall": 0.97305,
+          "f1-score": 0.9727095516569201,
+          "support": 20000
+        }
+      },
+      "confusion_matrix": [
+        [
+          19447,
+          553
+        ],
+        [
+          539,
+          19461
+        ]
+      ]
+    },
+    "validation": {
+      "samples": 5000,
+      "loss": 0.33633318543434143,
+      "accuracy": 0.9214,
+      "f1_macro": 0.9213983367888064,
+      "precision_macro": 0.9214356703151354,
+      "recall_macro": 0.9214,
+      "per_class": {
+        "negative": {
+          "precision": 0.9253128784820347,
+          "recall": 0.9168,
+          "f1-score": 0.921036769138035,
+          "support": 2500.0
+        },
+        "positive": {
+          "precision": 0.9175584621482362,
+          "recall": 0.926,
+          "f1-score": 0.9217599044395779,
+          "support": 2500.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          2292,
+          208
+        ],
+        [
+          185,
+          2315
+        ]
+      ]
+    },
+    "seconds": 433.52112019999186,
+    "validation_seconds": 11.722351900010835,
+    "lr": [
+      1.4285714285714288e-08,
+      1.4285714285714288e-08
+    ],
+    "global_step": 7500,
+    "peak_cuda_mib": 1717.91064453125
+  },
+  "source_sha256": "6642fcb8b16670683257b9315ec35f0e117efeaad521bca21534de54a7aafa8a",
+  "initial_state_sha256": "27576fd45eedef5ada5481949c2b5982737511dea053b13401f25d11588f69f9",
+  "n_params": 66955010,
+  "early_stopped": false,
+  "last_checkpoint": "D:\\Team\\Deep\\LAB3\\checkpoints\\distilbert_256\\checkpoint-7500",
+  "best_checkpoint": "D:\\Team\\Deep\\LAB3\\checkpoints\\distilbert_256\\checkpoint-7500",
+  "best_checkpoint_sha256": "f8f7c587fefa52230b5aef8bc335e30f995fda392c985d163e10e50eaff7fac4"
+}

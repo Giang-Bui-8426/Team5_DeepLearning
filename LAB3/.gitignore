@@ -1,0 +1,9 @@
+.tools/
+.venv/
+__pycache__/
+data/tokenizer/
+data/pretrained/
+data/prepared/
+logs/
+checkpoints/
+smoke/

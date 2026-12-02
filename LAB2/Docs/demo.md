@@ -73,7 +73,7 @@ Tham khảo [Predict.py](../../LAB1/Predict.py) và [PredictPDF.py](../../LAB1/P
 
 PDF cần có:
 
-1. Run/model, best epoch, checkpoint hash, test run ID; nguồn chọn model bằng validation, cấu hình/weights, preprocessing, augmentation training và lineage.
+1. Run/model, best epoch, checkpoint hash, test run ID; nguồn chọn model bằng validation, cấu hình/weights, preprocessing, augmentation training và lineage. Augmentation training lấy từ `augmentation_spec` của checkpoint/history thực tế theo [trainning.md](trainning.md), không suy từ đề xuất EDA hiện tại trong `data.md`; test vẫn chỉ dùng eval transform.
 2. Bảng Validation và Test được ghi nhãn riêng, tổng số đúng/sai; metrics tổng thể, per-class và thời gian inference với phạm vi đo rõ ràng.
 3. Ba hình minh chứng; các cặp nhầm thực tế, lớp có recall thấp và nhận xét gắn với số liệu. Không mặc định trước lỗi hoặc dùng giả thuyết EDA thay cho kết quả test.
 4. Giới hạn: một split/seed chưa xác nhận độ ổn định, confidence chưa hiệu chỉnh, gallery chỉ là mẫu minh họa; không suy ra nguyên nhân lỗi hoặc mức cải thiện giữa các mạng từ một checkpoint được test.

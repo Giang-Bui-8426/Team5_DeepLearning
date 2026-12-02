@@ -1,0 +1,30 @@
+{
+  "source_file": "D:\\Team\\Deep\\LAB3\\data\\IMDB_Film_Dataset.csv",
+  "source_sha256": "dfc447764f82be365fa9c2beef4e8df89d3919e3da95f5088004797d79695aa2",
+  "samples": 50000,
+  "columns": [
+    "review",
+    "sentiment"
+  ],
+  "labels": {
+    "positive": 25000,
+    "negative": 25000
+  },
+  "empty_reviews": 0,
+  "reviews_with_br": 29200,
+  "normalized_duplicate_groups": 410,
+  "normalized_extra_duplicate_rows": 422,
+  "normalized_label_conflicts": 0,
+  "split_created": true,
+  "tokenizer_available": false,
+  "wordpiece_statistics_computed": true,
+  "models_trained": false,
+  "split_sizes": [
+    40000,
+    5000,
+    5000
+  ],
+  "wordpiece_measurement_mode": "exact_text_sha256_cache",
+  "wordpiece_cache_matched_csv_rows": 50000,
+  "test_inference_run": false
+}

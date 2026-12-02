@@ -28,17 +28,8 @@ Dùng thống nhất cho train của cả sáu run và hai giai đoạn. Các gi
 |---:|---|---|
 | 1 | `RandomResizedCrop` | Từ ảnh PIL RGB gốc: output `224`, `scale=(0.70,1.00)`, `ratio=(0.90,1.10)`, bilinear, `antialias=True` |
 | 2 | `RandomHorizontalFlip` | `p=0.5` |
-| 3 | `RandomApply([ColorJitter(...)])` | `p=0.8`; brightness `0.3`, contrast `0.3`, saturation `0.2`, hue `0.05` |
-| 4 | `ToTensor` → `Normalize` | Lấy mean/std từ preset của weights đã chọn theo `data.md`, chỉ normalize một lần |
-| 5 | `RandomErasing` | Trên tensor đã normalize: `p=0.25`, `scale=(0.02,0.12)`, `ratio=(0.5,2.0)`, `value=0`, `inplace=False` |
-
-- Crop thay đổi vùng và tỷ lệ quan sát;
-- jitter thay đổi màu/độ sáng;
-- erasing mô phỏng che khuất cục bộ. `scale` của crop/erasing là **tỷ lệ diện tích**, không phải tỷ lệ độ dài cạnh. Giá trị xóa `0` sau normalization tương ứng màu mean chuẩn hóa. Giới hạn crop và vùng xóa nhằm giảm nguy cơ mất vật thể trên ảnh gốc nhỏ; chưa có bảo đảm mọi ảnh sau biến đổi đều giữ đủ tín hiệu nhận diện.
-
-> ColorJitter thực hiện trước normalization; RandomErasing thực hiện sau bước chuyển thành tensor. Train xây pipeline riêng từ các thành phần trên, không ghép thêm toàn bộ `weights.transforms()` sau đó làm crop/normalize lại. Validation chỉ dùng eval preset theo `data.md`.
-
-
+| 3| `Saturation` | Xác suất áp dụng `p=0.2`; biên độ saturation `0.2`, hệ số lấy ngẫu nhiên trong `[0.8,1.2]`. Chỉ đổi saturation, không jitter brightness/contrast/hue |
+| 4 | `RandomErasing` | Trên tensor đã normalize: `p=0.25`, `scale=(0.02,0.12)`, `ratio=(0.5,2.0)`, `value=0`, `inplace=False` |
 
 Trước full training, tạo **một ảnh preview** gồm ảnh gốc và nhiều biến thể từ chính pipeline sẽ train, lấy mẫu đủ mười lớp, seed cố định. Lưu `reports/augmentation_preview.png`
 

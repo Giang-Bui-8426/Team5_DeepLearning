@@ -1,0 +1,70 @@
+{
+  "model_id": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+  "revision": "714eb0fa89d2f80546fda750413ed43d93601a13",
+  "architecture": "distilbert",
+  "max_length": 256,
+  "load_seconds": 4.089914000011049,
+  "task_id": "bai1_pretrained",
+  "status": "completed",
+  "data": {
+    "csv_sha256": "dfc447764f82be365fa9c2beef4e8df89d3919e3da95f5088004797d79695aa2",
+    "split_sha256": "1582a927432f95ad82c9dd49062ee0febd58c6a47763e6496c16c2a4d6d411c8"
+  },
+  "classes": [
+    "negative",
+    "positive"
+  ],
+  "metrics": {
+    "samples": 5000,
+    "loss": 0.4839159371256828,
+    "accuracy": 0.8768,
+    "precision_macro": 0.8789429374691053,
+    "recall_macro": 0.8768,
+    "f1_macro": 0.8766255781774042,
+    "per_class": {
+      "negative": {
+        "precision": 0.8504464285714286,
+        "recall": 0.9144,
+        "f1-score": 0.8812644564379337,
+        "support": 2500.0
+      },
+      "positive": {
+        "precision": 0.907439446366782,
+        "recall": 0.8392,
+        "f1-score": 0.8719866999168745,
+        "support": 2500.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        2286,
+        214
+      ],
+      [
+        402,
+        2098
+      ]
+    ]
+  },
+  "forward_seconds": 30.61386179953115,
+  "evaluation_seconds": 33.81998349999776,
+  "device": "cuda",
+  "precision": "fp32",
+  "versions": {
+    "torch": "2.7.1+cu118",
+    "fastai": "2.8.7",
+    "fastcore": "1.8.16",
+    "transformers": "4.57.1",
+    "accelerate": "1.11.0",
+    "spacy": "3.8.7",
+    "numpy": "2.1.3",
+    "tokenizers": "0.22.1"
+  },
+  "peak_cuda_mib": 536.74853515625,
+  "artifact_hashes": {
+    "test_predictions.csv": "0253c341491f8d90bdc518ec40d6e1461675a5f710432cdeeebd1d66f663a4ce",
+    "examples.json": "8ff300a10a76f18f9bcac01e8f15c803448188216b9fad6baf6c18d9374ccf9f",
+    "confusion_matrix.png": "c87e64be5e2b8366876d58b99c00459e9c3eb6888eb2be20c88657dcc961c45b",
+    "prediction_distribution.png": "7fbb5f9fc9b770ba9701cd5dd1f437e62ae3708f980e9cfbc83383ba979dcd20"
+  }
+}
